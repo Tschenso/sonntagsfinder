@@ -28,6 +28,17 @@ function Build-Page($sourceName, $targetName) {
   $html = Get-Content (Join-Path $root $sourceName) -Raw -Encoding UTF8
   if ($html.IndexOf("<body>") -lt 0) { throw "Marker <body> nicht gefunden - $sourceName geaendert?" }
   $html = $html.Replace("<body>", "<body>`n$inject")
+  if ($sourceName -eq "index.html") {
+    $css = Get-Content (Join-Path $root "planer.css") -Raw -Encoding UTF8
+    $images = @{}
+    foreach ($name in "forest","deer","park","pool","museum","trail") {
+      $bytes = [IO.File]::ReadAllBytes((Join-Path $root "bilder/$name.webp"))
+      $images[$name] = "data:image/webp;base64," + [Convert]::ToBase64String($bytes)
+    }
+    $css = $css.Replace("bilder/forest.webp",$images.forest)
+    $html = $html.Replace('<link rel="stylesheet" href="planer.css">',"<style>$css</style>")
+    $html = $html.Replace("<body>", "<body>`n<script>window.EMBEDDED_IMAGES = " + ($images | ConvertTo-Json -Compress) + ";</script>")
+  }
   # Querverweise auf die jeweils andere Offline-Datei umbiegen
   $html = $html.Replace('href="vorlagen.html"', "href=`"$tmplOut`"")
   $html = $html.Replace('href="./"', "href=`"$mainOut`"")

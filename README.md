@@ -1,4 +1,4 @@
-# Sonntagsfinder Würzburg
+# Main mal raus! · Ausflugsplaner für Würzburg
 
 Offene, redaktionell gepflegte Bibliothek kostengünstiger Sonntags- und Gruppenausflüge
 im Umkreis von Würzburg – als rein statische Website ohne Konten, ohne Tracking und
@@ -7,7 +7,9 @@ ohne Backend.
 **Live-Prinzip:** `index.html` lädt `catalog.json` und rechnet die Ampel
 (*Passt / Vorher prüfen / Passt nicht*) clientseitig gegen die Einstellungen der
 Besucherin: Budget pro Person, Budget pro Gruppe, Gruppengröße, maximale Wegstrecke.
-Es wird nichts gespeichert und nichts übertragen.
+Einstellungen und gemerkte Ziele bleiben im lokalen Browser. Beim Öffnen externer
+Links gelten die Bedingungen des jeweiligen Anbieters. Die Routenabfrage übergibt
+den Würzburger Hauptbahnhof als Start und den Zielnamen mit Ort an Google Maps.
 
 ---
 
@@ -15,13 +17,40 @@ Es wird nichts gespeichert und nichts übertragen.
 
 | Datei | Zweck |
 |---|---|
-| `index.html` | komplette Website (Layout, Filter, Ampellogik) – ohne Build-Step |
+| `index.html`, `planer.css`, `bilder/` | Ausflugsplaner, Filter, Ampel und lokale Symbolbilder |
 | `vorlagen.html` | Unterseite: ortsunabhängige Aktivitätsvorlagen, gruppiert nach Schlecht-/Schönwetter |
 | `catalog.json` | **die Datenquelle**: alle Einträge, Quellen und Prüfdaten |
 | `events.json` | kuratierte, zeitlich begrenzte Hinweise (laufen automatisch ab) |
 | `sonntagsfinder-offline.html` | **Offline-Ausgabe**: doppelklickbare Bibliothek mit eingebetteten Daten |
 | `sonntagsfinder-vorlagen-offline.html` | Offline-Ausgabe der Vorlagenseite |
-| `make-offline.ps1` | erzeugt beide Offline-Dateien neu aus den HTML- + JSON-Dateien |
+| `make-offline.ps1` | erzeugt beide Offline-Dateien mit Katalog, Layout und Bildern |
+| `check-catalog.mjs` | lokale Plausibilitätsprüfung und Wartungsliste ohne Netzwerkzugriff |
+
+### Pflege und Tests
+
+Nach Änderungen `powershell -ExecutionPolicy Bypass -File .\make-offline.ps1`
+und anschließend `node check-catalog.mjs` ausführen. Die Prüfung kontrolliert
+unter anderem Schlüssel, Kosten, Mindestdauer, Quellen und die beiden
+Offline-Datenstände. Fällige Prüftermine sind Hinweise. Erst nach Sichtung
+der Betreiberangaben Datum oder Inhalt redaktionell ändern.
+
+Für den Browsertest die Dateien von einem statischen Webserver laden. Suche,
+Regen und Anreise ohne Auto gemeinsam testen. Beim Wechsel zur Liste und
+zurück müssen die Filter erhalten bleiben. Die Budgetampel darf auch Ziele
+außerhalb des Budgets zeigen. „Im Budget und Umkreis“ blendet sie und Ziele
+mit unbekannten Preisen aus. Die Rechnung verwendet reguläre Einzelpreise.
+Rabatte, Anfahrt und Extras vorher beim Anbieter klären.
+
+### Symbolbilder
+
+Die Fotos stehen für Kategorien und zeigen keine bestätigten Standorte.
+Sie werden lokal ausgeliefert. Quellen gemäß [Unsplash-Lizenz](https://unsplash.com/license)
+sind [Wald](https://images.unsplash.com/photo-1441974231531-c6227db76b6e),
+[Garten](https://images.unsplash.com/photo-1585320806297-9794b3e4eeae),
+[Schwimmen](https://images.unsplash.com/photo-1519315901367-f34ff9154487),
+[Tiere](https://images.unsplash.com/photo-1484406566174-9da000fda645),
+[Kunst](https://images.unsplash.com/photo-1561214115-f2f134cc4912) und
+[Landschaft](https://images.unsplash.com/photo-1469474968028-56623f02e42e).
 | `check-links.ps1` | Redaktionswerkzeug: prüft alle Quell-/Booking-URLs und listet fällige Reviews |
 | `KANDIDATEN.md` | redaktioneller Arbeitsvorrat auf dem Weg zu ~100 Einträgen (unverifiziert) |
 | `README.md` | dieses Dokument |
