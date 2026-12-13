@@ -10,7 +10,7 @@ Empfohlene Losgröße: 4–8 Kandidaten pro Redaktionslauf.
 
 | Kandidat | mögliche Quelle | Kategorien-Idee | Status |
 |---|---|---|---|
-| VKU-Galerie Spitäle | [Stadt Würzburg](https://www.wuerzburg.de/visitors/museums/overview/408356.VKU-Galerie-Spitaele.html) und [Ausstellungskalender](https://www.vku-kunst.de/) | museum-kultur, regenfest | Vorprüfung 13.12.2026 · Stadt nennt Di–So 11–18 Uhr, Eintritt frei. Vor Aufnahme Ausstellungspausen, Gruppenzugang, Wegstrecke und Barrierefreiheit prüfen. Sonderveranstaltungen separat behandeln. |
+| VKU-Galerie Spitäle | [Stadt Würzburg](https://www.wuerzburg.de/visitors/museums/overview/408356.VKU-Galerie-Spitaele.html) und [Ausstellungskalender](https://www.vku-kunst.de/) | museum-kultur, regenfest | ✓ aufgenommen 13.12.2026 · Nur während der Ausstellungen. Gruppenzugang und Barrierefreiheit offen. |
 | Umweltstation der Stadt Würzburg (Zellerau) | wuerzburg.de | wissenschaft, regenfest | ✗ abgelehnt 2026-07-19 (sonntags geschlossen: Mo–Do 10–16:30, Fr –12:30) |
 | Grafeneckart & Gedenkraum 16. März 1945 | wuerzburg.de | museum-kultur, kostenlos | ✓ aufgenommen 2026-07-19 (täglich, frei) |
 | Neumünster mit Lusamgärtchen | wuerzburg.de | museum-kultur | ✓ aufgenommen 2026-07-19 (täglich 6:30–18 Uhr) |

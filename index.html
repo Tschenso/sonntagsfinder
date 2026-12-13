@@ -209,6 +209,7 @@ function mapEntry(a){
   const s0 = (a.sources && a.sources[0]) || {};
   return {
     k:a.seed_key, t:a.title, sum:a.summary, ty:a.activity_type, loc:a.locality,
+    sources:a.sources||[], groupMin:a.group_min_people, groupCpp:a.group_per_person_cents,
     dist:a.distance_from_wuerzburg_km, cost:a.cost_status, cpp:a.cost_per_person_cents,
     add:a.additional_costs || "", valid:a.cost_valid_until, sun:a.sunday_status, sunT:a.sunday_text,
     env:a.environment, dmin:a.duration_min, dmax:a.duration_max,
@@ -231,10 +232,10 @@ function evaluate(it, f){
   if (it.cost === "free" && it.cpp === 0){
     budget = "ok";
   } else if (it.cost === "known" && it.cpp != null){
-    const perOk = it.cpp <= f.bp*100;
-    const groupProj = it.cpp * f.gs;
+    const perOk = unitCost(it,f.gs) <= f.bp*100;
+    const groupProj = unitCost(it,f.gs) * f.gs;
     const groupOk = groupProj <= f.bg*100;
-    if (!perOk || !groupOk){ budget = "no"; reasons.push(`Kosten über Budget: ${eur(it.cpp)} p.P., hochgerechnet ${eur(groupProj)} für ${f.gs} Pers.`); }
+    if (!perOk || !groupOk){ budget = "no"; reasons.push(`Kosten über Budget: ${eur(unitCost(it,f.gs))} p.P., hochgerechnet ${eur(groupProj)} für ${f.gs} Pers.`); }
     if (it.valid && it.valid < TODAY){ quality = worst(quality,"check"); reasons.push("Preisauskunft ist überfällig – vor Ort bestätigen"); }
   } else {
     budget = "check"; reasons.push("Kosten nicht abschließend belegt – vor Ort prüfen");
@@ -252,24 +253,27 @@ function evaluate(it, f){
   if(it.sun === "derived"){quality=worst(quality,"check");reasons.push("Sonntagsöffnung nur abgeleitet");}
   const state = worst(worst(radius, budget), quality);
   if (state === "ok" && reasons.length === 0) reasons.push("Amtliche Quelle, sonntags bestätigt, innerhalb von Budget und Wegstrecke.");
-  return {state, reasons,within:budget==="ok" && radius==="ok" && it.dist!=null};
+  return {state, reasons,within:it.sun!=="closed" && budget==="ok" && radius==="ok" && it.dist!=null};
 }
 
-function costBand(it){
+function unitCost(it,size){
+  return Number.isInteger(it.groupMin) && size>=it.groupMin && Number.isInteger(it.groupCpp) && it.groupCpp>=0 ? it.groupCpp : it.cpp;
+}
+function costBand(it,size){
   if (it.cost === "free" && it.cpp === 0) return {label:"Kostenlos", free:true};
-  if (it.cost === "known" && it.cpp != null) return {label:eur(it.cpp)+" p.P.", free:false};
+  if (it.cost === "known" && it.cpp != null) return {label:eur(unitCost(it,size))+" p.P.", free:false};
   return {label:"Kosten unklar", free:false};
 }
 
 /* ---------- Render ---------- */function detailCard(it, ev){
-  const cb = costBand(it);
+  const cb = costBand(it,readFilters().gs);
   const dist = it.dist == null ? "ortsunabhängig" : TIER[tierKey(it.dist)] + " · ca. " + String(it.dist).replace(".",",") + " km";
   const stepTag = it.step === true ? `<span class="tag">♿ stufenfrei</span>` : "";
   const bookTag = it.book === true ? `<span class="tag">✎ Anmeldung nötig</span>` : "";
   const overdueTag = (it.nR && it.nR <= TODAY) ? `<span class="tag overdue">⚠ Prüfung überfällig</span>` : "";
   const reasons = ev.reasons.map(r=>`<li>${esc(r)}</li>`).join("");
   const checks = it.chk.map(c=>`<li>${esc(c)}</li>`).join("");
-  const src = safeLink(it.url) ? `<a href="${esc(it.url)}" rel="noopener" target="_blank">${esc(it.pub)} ↗</a>` : `${esc(it.pub)}`;
+  const src = it.sources.map(s=>safeLink(s.url)?'<a href="'+esc(s.url)+'" rel="noopener noreferrer" target="_blank">'+esc(s.publisher)+' ↗</a>':esc(s.publisher)).join('<br>');
   const booking = safeLink(it.bookingUrl) ? `<a class="book-btn" href="${esc(it.bookingUrl)}" rel="noopener" target="_blank">🎟 Tickets &amp; Buchung ↗</a>` : "";
   return `
   <article class="card s-${ev.state}">
@@ -375,7 +379,8 @@ function favorite(it){
   return '<button class="heart" data-fav="'+esc(it.k)+'" aria-label="'+esc(it.t)+(marked?' entfernen':' merken')+'" aria-pressed="'+marked+'">'+(marked?'♥':'♡')+'</button>';
 }
 function groupCost(it,size){
-  return costBand(it).free?'Eintritt frei':it.cost==='known'&&it.cpp!=null?eur(it.cpp*size)+' gesamt':'Preis prüfen';
+  if(it.sun==='closed')return 'Derzeit geschlossen';
+  return costBand(it,size).free?'Eintritt frei':it.cost==='known'&&it.cpp!=null?eur(unitCost(it,size)*size)+' gesamt':'Preis prüfen';
 }
 function renderOverview(rows,f){
   const lead=rows.find(r=>r.it.k==='gramschatzer-pfade');
@@ -467,6 +472,7 @@ function apply(keep=false){
     if (f.tier && (it.dist == null || tierKey(it.dist) !== f.tier)) return false;
     if (f.sunOnly && it.sun !== "confirmed") return false;
     if (f.accOnly && it.step !== true) return false;
+    if (f.freeOnly && it.sun==="closed") return false;
     if (f.freeOnly && !(it.cost === "free" && it.cpp === 0)) return false;
     return true;
   });
@@ -476,7 +482,7 @@ function apply(keep=false){
     if(f.q&&f.sort==="fit"){const exact=r=>norm(r.it.t).includes(norm(f.q));if(exact(a)!==exact(b))return exact(a)?-1:1}
     if (f.sort === "az") return a.it.t.localeCompare(b.it.t,"de");
     if (f.sort === "price"){
-      const pa = a.it.cpp==null?999999:a.it.cpp, pb = b.it.cpp==null?999999:b.it.cpp;
+      const pa = unitCost(a.it,f.gs)??999999, pb = unitCost(b.it,f.gs)??999999;
       return pa-pb;
     }
     if (f.sort === "short") return a.it.dmin - b.it.dmin;
@@ -565,8 +571,8 @@ function readState(str){
     $("layout").hidden = false;
 
     ["fit","q","rad","bp","bg","gs","env","tier","dur","sun","acc","free","sort"].forEach(id => {
-      $(id).addEventListener("input", apply);
-      $(id).addEventListener("change", apply);
+      // A second render on blur would remove the tapped result before its click.
+      $(id).addEventListener($(id).tagName==="SELECT"?"change":"input", apply);
     });
     $("reset").addEventListener("click", () => {
       $("q").value=""; $("rad").value=120; $("bp").value=10; $("bg").value=120; $("gs").value=8;

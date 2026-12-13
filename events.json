@@ -1,5 +1,22 @@
 {
   "schema_version": 1,
   "note": "Kuratierte, zeitlich begrenzte Hinweise (Sonderöffnungen, Feste, Sonderausstellungen). Jeder Eintrag braucht valid_until (ISO-Datum) – abgelaufene Einträge blendet die Website automatisch aus. Felder: title, locality, date_text, valid_until, url, note. Beispiel siehe README.",
-  "events": []
+  "events": [
+    {
+      "title": "BBK-Werkschau und „Zeichnen zur Zeit“",
+      "locality": "Würzburg, Kulturspeicher",
+      "date_text": "Letzter Sonntag am 20.12.2026, 11–18 Uhr",
+      "valid_until": "2026-12-20",
+      "url": "https://www.bbk-unterfranken.de/ausstellungen_bbk.html",
+      "note": "Die BBK-Galerie ist über den Museumseingang erreichbar. Eintritt in die Galerie frei."
+    },
+    {
+      "title": "Winterausstellung „Boxes“",
+      "locality": "Würzburg, Spitäle",
+      "date_text": "Bis 27.12.2026, sonntags 11–18 Uhr",
+      "valid_until": "2026-12-27",
+      "url": "https://www.vku-kunst.de/",
+      "note": "Am 24. und 25.12. geschlossen. Die Ausstellung ist kostenlos. Für das Abendprogramm gelten eigene Preise."
+    }
+  ]
 }

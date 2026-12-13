@@ -23,7 +23,22 @@ for (const a of catalog.activities) {
   const price = a.cost_per_person_cents;
   if (a.cost_status==='unknown') missing++;
   else if (!Number.isSafeInteger(price) || price<0 || (a.cost_status==='free' && price!==0)) report('Preis prüfen');
+  if (a.group_min_people!=null||a.group_per_person_cents!=null) {
+    if(!Number.isInteger(a.group_min_people)||a.group_min_people<2||a.cost_status!=='known'||
+      !Number.isInteger(a.group_per_person_cents)||a.group_per_person_cents<0||a.group_per_person_cents>price)
+      report('Gruppentarif prüfen');
+  }
   if (!a.next_review_on || a.next_review_on<=today) due.push(a);
+}
+const eventKeys=new Set();
+for(const e of events.events){
+  const key=e.title+'|'+e.valid_until;
+  if(!e.title?.trim()||!e.locality?.trim()||!e.date_text?.trim()||!http(e.url)||eventKeys.has(key)||
+     !/^\d{4}-\d{2}-\d{2}$/.test(e.valid_until)||!Number.isFinite(Date.parse(e.valid_until))||
+     new Date(e.valid_until).toISOString().slice(0,10)!==e.valid_until)
+    problems.push([key,'Termin, Ablaufdatum und Quelle prüfen']);
+  else if(e.valid_until<today)console.warn('Abgelaufener Termin (ausgeblendet)',key);
+  eventKeys.add(key);
 }
 for(const name of ['sonntagsfinder-offline.html','sonntagsfinder-vorlagen-offline.html']){
   const page=read(name);
