@@ -5425,7 +5425,7 @@
     }
   ]
 }
-; window.EMBEDDED_BUILD = "2026-12-13";</script>
+; window.EMBEDDED_BUILD = "2026-12-22";</script>
 
 <header class="site">
   <div class="wrap">
@@ -5478,7 +5478,7 @@ document.getElementById('theme').addEventListener('click', () => {
   r.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
 });
 
-const esc = s => (s==null?"":String(s)).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]));
+const esc = s => (s==null?"":String(s)).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
 const ENV = {indoor:"Drinnen",outdoor:"Draußen",mixed:"Drinnen oder draußen"};
 
 function card(a){
@@ -5492,7 +5492,7 @@ function card(a){
     <p class="sum">${esc(a.summary)}</p>
     <div class="tags">
       <span class="tag">${ENV[a.environment] || esc(a.environment)}</span>
-      <span class="tag">${a.duration_min}–${a.duration_max} Min.</span>
+      <span class="tag">${esc(a.duration_min)}–${esc(a.duration_max)} Min.</span>
       <span class="tag">Ortsunabhängig</span>
     </div>
     <div class="blk"><b>Vorbereitung</b>${esc(a.preparation_text)}</div>

@@ -23,11 +23,12 @@
     <code>http://localhost:8080</code> öffnen – oder die Seite direkt über GitHub Pages aufrufen (siehe README).
   </div>
 <div id="layout" hidden>
+<div class="stale" id="staleNote" role="note" hidden></div>
 <section id="hero" hidden><div class="kicker">Sonntagsidee · Gramschatzer Wald</div><h1>Ab in den Wald.</h1><p id="lead"></p><button class="gold" data-show="gramschatzer-pfade">Sinneswandeln entdecken</button></section>
 <div class="panel">
 <div class="planner">
 <div><h2>Euer Ausflug</h2><small>Ab Würzburg · Eintritt ohne Anfahrt</small></div>
-<label>Gruppengröße<input type="number" id="gs" min="1" max="60" step="1" value="8" inputmode="numeric"></label>
+<label>Gruppengröße<input type="number" id="gs" min="1" max="500" step="1" value="8" inputmode="numeric"></label>
 <label>Budget pro Person (€)<input type="number" id="bp" min="0" max="1000" step="0.01" value="10" inputmode="decimal"></label>
 <label>Gruppenbudget (€)<input type="number" id="bg" min="0" max="10000" step="0.01" value="120" inputmode="decimal"></label>
 <button id="filterToggle" aria-expanded="false" aria-controls="filters" class="primary">Filter</button>
@@ -114,8 +115,8 @@
         <h2>So lesen Sie die Ampel</h2>
         <div class="legend">
           <div class="row"><span class="d ok"></span><span><b>Passt</b> – amtliche Quelle, Sonntagsöffnung bestätigt, innerhalb Ihres Budgets und Ihrer Wegstrecke.</span></div>
-          <div class="row"><span class="d check"></span><span><b>Vorher prüfen</b> – grundsätzlich geeignet, aber mindestens eine Angabe ist unsicher, saisonal oder nicht amtlich belegt. Die Karte nennt den Grund.</span></div>
-          <div class="row"><span class="d no"></span><span><b>Passt nicht</b> – liegt über Ihrem Budget oder außerhalb Ihrer Wegstrecke. Filter ändern, und der Eintrag kommt zurück.</span></div>
+          <div class="row"><span class="d check"></span><span><b>Vorher prüfen</b> – grundsätzlich geeignet, aber mindestens eine Angabe ist unsicher, saisonal, nur abgeleitet, überfällig oder nicht amtlich belegt. Die Karte nennt den Grund.</span></div>
+          <div class="row"><span class="d no"></span><span><b>Passt nicht</b> – liegt über Ihrem Budget, außerhalb Ihrer Wegstrecke oder ist geschlossen. Bei Budget und Wegstrecke: Filter ändern, und der Eintrag kommt zurück.</span></div>
         </div>
         <p class="fine">Die Ampel rechnet nur mit Ihren Einstellungen im Filterbereich – sie ersetzt nie den Blick in die verlinkte Originalquelle kurz vor der Abfahrt.</p>
       </div></details></nav>
@@ -161,7 +162,10 @@
    - contactEmail: Adresse für den "Info melden"-Weg.                       */
 const CONFIG = {
   repoIssues: "https://github.com/Tschenso/sonntagsfinder/issues",
-  contactEmail: ""
+  contactEmail: "",
+  staleAfterDays: 30,  // so viele Tage nach dem letzten Pflegelauf erscheint oben ein Hinweis
+  staleShare: 0.2,     // ... oder sobald mehr als dieser Anteil der Ziele zur Nachprüfung fällig ist
+  maxGroup: 500        // größte Gruppe, mit der gerechnet wird (gleich max der Personenfelder)
 };
 
 /* ---------- Theme ---------- */
@@ -175,8 +179,9 @@ document.getElementById('theme').addEventListener('click', () => {
 const $ = id => document.getElementById(id);
 const TODAY = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date());
 const eur = c => (c/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
-const esc = s => (s==null?"":String(s)).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]));
-const SUN = {confirmed:"bestätigt",derived:"abgeleitet",seasonal:"saisonal",unknown:"ortsabhängig",closed:"geschlossen"};
+const esc = s => (s==null?"":String(s)).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+const km = d => esc(String(d).replace(".",",")) + " km";
+const SUN = {confirmed:"bestätigt",derived:"abgeleitet",seasonal:"saisonal",unknown:"nicht belegt",closed:"geschlossen"};
 const ENV = {indoor:"Drinnen",outdoor:"Draußen",mixed:"Gemischt"};
 const SRC = {official:"Offizielle Quelle",derived:"Redaktionell abgeleitet",conflict:"Quellenkonflikt",stale:"Quelle überfällig",internal:"Interne Vorlage"};
 const AMP = {ok:"Passt", check:"Vorher prüfen", no:"Passt nicht"};
@@ -196,6 +201,17 @@ const TAGS = {
   "bewegung": "🏃 Bewegung", "aussicht": "🌄 Aussicht", "ohne-auto": "🚌 Ohne Auto machbar"
 };
 const activeThemes = new Set();
+/* Hinweis über dem Planer: Pflegelauf (Datum am Anfang von catalog_version) zu lange
+   her oder zu viele Ziele über ihrem Prüfdatum. Gilt auch für die Offline-Ausgabe. */
+function staleText(version, items){
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(version || ""));
+  const days = m ? Math.floor((Date.parse(TODAY) - Date.UTC(+m[1], +m[2] - 1, +m[3])) / 86400000) : 0;
+  const due = items.filter(it => it.nR && it.nR <= TODAY).length;
+  const old = days > CONFIG.staleAfterDays, many = items.length > 0 && due / items.length > CONFIG.staleShare;
+  if (!old && !many) return "";
+  return (many ? due + " von " + items.length + " Zielen sind zur Nachprüfung fällig." : "Dieser Datenstand ist " + days + " Tage alt.") +
+    (m ? " Letzter Pflegelauf: " + m[3] + "." + m[2] + "." + m[1] + (many && old ? " (vor " + days + " Tagen)" : "") + "." : "");
+}
 function worst(a,b){ const rank={ok:0,check:1,no:2}; return rank[a]>=rank[b]?a:b; }
 
 function reportHref(title){
@@ -206,16 +222,16 @@ function reportHref(title){
 /* ---------- Data mapping ---------- */
 let DATA = [];
 function mapEntry(a){
-  const s0 = (a.sources && a.sources[0]) || {};
+  const s0 = (Array.isArray(a.sources) && a.sources[0]) || {};
   return {
     k:a.seed_key, t:a.title, sum:a.summary, ty:a.activity_type, loc:a.locality,
-    sources:a.sources||[], groupMin:a.group_min_people, groupCpp:a.group_per_person_cents,
+    sources:Array.isArray(a.sources) ? a.sources : [], groupMin:a.group_min_people, groupCpp:a.group_per_person_cents,
     dist:a.distance_from_wuerzburg_km, cost:a.cost_status, cpp:a.cost_per_person_cents,
     add:a.additional_costs || "", valid:a.cost_valid_until, sun:a.sunday_status, sunT:a.sunday_text,
     env:a.environment, dmin:a.duration_min, dmax:a.duration_max,
     book:a.booking_required, step:a.step_free, acc:a.accessibility_text || "",
-    prep:a.preparation_text, planB:a.plan_b, chk:a.pre_departure_checks || [],
-    cOn:a.source_checked_on, nR:a.next_review_on, bookingUrl:a.booking_url || null, tags:a.tags || [],
+    prep:a.preparation_text, planB:a.plan_b, chk:Array.isArray(a.pre_departure_checks) ? a.pre_departure_checks : [],
+    cOn:a.source_checked_on, nR:a.next_review_on, bookingUrl:a.booking_url || null, tags:Array.isArray(a.tags) ? a.tags : [],
     url:s0.url || "", pub:s0.publisher || "", src:s0.status || "derived"
   };
 }
@@ -246,11 +262,11 @@ function evaluate(it, f){
   else if (it.src === "derived"){ quality = worst(quality,"check"); reasons.push("Sonntag/Kosten redaktionell abgeleitet, nicht amtlich bestätigt"); }
   else if (it.src === "internal"){ quality = worst(quality,"check"); reasons.push("Ortsunabhängige Vorlage – Ort erst auswählen und separat prüfen"); }
   if (it.nR && it.nR <= TODAY){ quality = worst(quality,"check"); reasons.push("Redaktionelles Prüfdatum überschritten – Angaben zuerst neu bestätigen"); }
-  if (it.sun === "seasonal"){ quality = worst(quality,"check"); reasons.push("Saisonale Öffnung – aktuellen Zeitraum bestätigen"); }
-  else if (it.sun === "unknown"){ quality = worst(quality,"check"); }
-
-  if(it.sun === "closed"){quality="no";reasons.push("Sonntags geschlossen");}
-  if(it.sun === "derived"){quality=worst(quality,"check");reasons.push("Sonntagsöffnung nur abgeleitet");}
+  /* "Passt" nur bei ausdrücklich bestätigtem Sonntag; fehlende oder unbekannte Werte nie grün. */
+  if (it.sun === "closed"){ quality = "no"; reasons.push("Sonntags oder derzeit geschlossen – siehe Angabe zum Sonntag"); }
+  else if (it.sun === "seasonal"){ quality = worst(quality,"check"); reasons.push("Saisonale Öffnung – aktuellen Zeitraum bestätigen"); }
+  else if (it.sun === "derived"){ quality = worst(quality,"check"); reasons.push("Sonntagsöffnung nur abgeleitet – vorher bei der Quelle bestätigen"); }
+  else if (it.sun !== "confirmed"){ quality = worst(quality,"check"); reasons.push("Sonntagsöffnung nicht belegt – vorher prüfen"); }
   const state = worst(worst(radius, budget), quality);
   if (state === "ok" && reasons.length === 0) reasons.push("Amtliche Quelle, sonntags bestätigt, innerhalb von Budget und Wegstrecke.");
   return {state, reasons,within:it.sun!=="closed" && budget==="ok" && radius==="ok" && it.dist!=null};
@@ -267,7 +283,7 @@ function costBand(it,size){
 
 /* ---------- Render ---------- */function detailCard(it, ev){
   const cb = costBand(it,readFilters().gs);
-  const dist = it.dist == null ? "ortsunabhängig" : TIER[tierKey(it.dist)] + " · ca. " + String(it.dist).replace(".",",") + " km";
+  const dist = it.dist == null ? "ortsunabhängig" : TIER[tierKey(it.dist)] + " · ca. " + km(it.dist);
   const stepTag = it.step === true ? `<span class="tag">♿ stufenfrei</span>` : "";
   const bookTag = it.book === true ? `<span class="tag">✎ Anmeldung nötig</span>` : "";
   const overdueTag = (it.nR && it.nR <= TODAY) ? `<span class="tag overdue">⚠ Prüfung überfällig</span>` : "";
@@ -288,9 +304,9 @@ function costBand(it,size){
     <p class="sum">${esc(it.sum)}</p>
     <div class="tags">
       <span class="tag ${cb.free?"free":""}">${esc(cb.label)}</span>
-      <span class="tag">${ENV[it.env]}</span>
-      <span class="tag">Sonntag: ${SUN[it.sun]}</span>
-      <span class="tag">${it.dmin}–${it.dmax} Min.</span>
+      <span class="tag">${ENV[it.env] || "Umgebung unklar"}</span>
+      <span class="tag">Sonntag: ${SUN[it.sun] || "nicht belegt"}</span>
+      <span class="tag">${esc(it.dmin)}–${esc(it.dmax)} Min.</span>
       ${stepTag}${bookTag}${overdueTag}
       ${it.tags.map(t => `<span class="tag">${TAGS[t] || esc(t)}</span>`).join("")}
     </div>
@@ -306,12 +322,12 @@ function costBand(it,size){
         <div class="blk"><b>Plan B</b>${esc(it.planB)}</div>
         <div class="blk"><b>Vor der Abfahrt prüfen</b><ul class="checklist">${checks}</ul></div>
         <div class="src">
-          <span class="st ${it.src}">${SRC[it.src]}</span>
+          <span class="st ${esc(it.src)}">${SRC[it.src] || "Quellenstatus unklar"}</span>
           <div>${src}</div>
           <div>Zuletzt geprüft: ${esc(it.cOn)}</div>
           ${it.nR ? `<div>Nächste redaktionelle Prüfung: ${esc(it.nR)}${it.nR <= TODAY ? " – <b>überfällig</b>" : ""}</div>` : ""}
           ${it.valid ? `<div>Preisauskunft gültig bis ${esc(it.valid)}</div>` : ""}
-          <div><a href="${reportHref(it.t)}">Angabe veraltet? melden</a></div>
+          <div><a href="${esc(reportHref(it.t))}">Angabe veraltet? melden</a></div>
         </div>
       </div>
     </details>
@@ -325,7 +341,7 @@ function readFilters(){
     maxRad: +$("rad").value,
     bp: Math.max(0, +$("bp").value || 0),
     bg: Math.max(0, +$("bg").value || 0),
-    gs: Math.min(60, Math.max(1, Math.floor(+$("gs").value || 1))),
+    gs: Math.min(CONFIG.maxGroup, Math.max(1, Math.floor(+$("gs").value || 1))),
     env: $("env").value,
     tier: $("tier").value,
     dur: $("dur").value,
@@ -334,6 +350,12 @@ function readFilters(){
     freeOnly: $("free").checked,
     sort: $("sort").value
   };
+}
+
+/* Felder zeigen immer die Zahl, mit der gerechnet wird (leer, negativ oder zu groß wird ersetzt). */
+function syncNumbers(){
+  const f = readFilters();
+  for (const [id,v] of [["gs",f.gs],["bp",f.bp],["bg",f.bg]]) if ($(id).value !== String(v)) $(id).value = v;
 }
 
 /* ---------- Schnellfilter (Presets) als Umschalter ----------
@@ -385,7 +407,7 @@ function groupCost(it,size){
 function renderOverview(rows,f){
   const lead=rows.find(r=>r.it.k==='gramschatzer-pfade');
   $('hero').hidden=!lead||lead.ev.state==='no'||Boolean(f.q)||savedOnly||$('grid').classList.contains('list');
-  if(lead)$('lead').textContent=lead.it.loc+' · '+lead.it.dist+' km · '+groupCost(lead.it,f.gs);
+  if(lead)$('lead').textContent=lead.it.loc+' · '+String(lead.it.dist).replace('.',',')+' km · '+groupCost(lead.it,f.gs);
   $('saved').textContent='♡ Merkliste ('+saved.size+')';
   $('saved').setAttribute('aria-pressed',String(savedOnly));
   $('bus').setAttribute('aria-pressed',String(bus));
@@ -401,7 +423,7 @@ function renderOverview(rows,f){
   $('filterToggle').textContent=($('filters').hidden?'Filter':'Schließen')+(labels.length?' ('+labels.length+')':'');
   $('grid').innerHTML=rows.slice(0,limit).map(({it,ev})=>{
     const key=esc(it.k);
-    return '<article class="tile"><div class="picture"><button data-show="'+key+'" aria-label="'+esc(it.t)+'">'+cover(it)+'</button>'+favorite(it)+'</div><div class="copy"><small>'+esc(it.loc)+'</small><h3><button data-show="'+key+'">'+esc(it.t)+'</button></h3><small>'+it.dist+' km · '+it.dmin+'–'+it.dmax+' Min. · '+ENV[it.env]+'</small><div class="price">'+groupCost(it,f.gs)+' <span class="flag '+ev.state+'">'+AMP[ev.state]+'</span></div></div><button class="bare" data-show="'+key+'">Details</button></article>';
+    return '<article class="tile"><div class="picture"><button data-show="'+key+'" aria-label="'+esc(it.t)+'">'+cover(it)+'</button>'+favorite(it)+'</div><div class="copy"><small>'+esc(it.loc)+'</small><h3><button data-show="'+key+'">'+esc(it.t)+'</button></h3><small>'+(it.dist==null?'':km(it.dist)+' · ')+esc(it.dmin)+'–'+esc(it.dmax)+' Min. · '+(ENV[it.env]||'Umgebung unklar')+'</small><div class="price">'+groupCost(it,f.gs)+' <span class="flag '+ev.state+'">'+AMP[ev.state]+'</span></div></div><button class="bare" data-show="'+key+'">Details</button></article>';
   }).join('');
   $('more').hidden=rows.length<=limit;
   $('more').textContent='Weitere '+Math.min(12,Math.max(0,rows.length-limit))+' Ziele zeigen';
@@ -409,13 +431,16 @@ function renderOverview(rows,f){
 function openPlace(it){
   current=it;
   const f=readFilters(),route='https://www.google.com/maps/dir/?api=1&origin=W%C3%BCrzburg+Hauptbahnhof&destination='+encodeURIComponent(it.t+', '+it.loc);
-  $('inside').innerHTML='<div class="picture">'+cover(it)+favorite(it)+'</div><div class="calculation"><label>Personen <input id="people" type="number" min="1" max="60" value="'+f.gs+'"></label><strong id="total" role="status"></strong><small>Planwert ohne Anfahrt und Extras</small></div><p><a target="_blank" rel="noopener noreferrer" href="'+route+'">Anfahrt in Google Maps prüfen</a></p><div id="facts"></div>';
+  $('inside').innerHTML='<div class="picture">'+cover(it)+favorite(it)+'</div><div class="calculation"><label>Personen <input id="people" type="number" min="1" max="'+CONFIG.maxGroup+'" value="'+f.gs+'"></label><strong id="total" role="status"></strong><small>Planwert ohne Anfahrt und Extras</small></div><p><a target="_blank" rel="noopener noreferrer" href="'+route+'">Anfahrt in Google Maps prüfen</a></p><div id="facts"></div>';
   const update=()=>{
     const now=readFilters();
     $('total').textContent=groupCost(it,now.gs);
     $('facts').innerHTML=detailCard(it,evaluate(it,now));
   };
-  $('people').oninput=e=>{if(e.target.value&&e.target.validity.valid){$('gs').value=e.target.value;apply(true);update()}};
+  $('people').oninput=e=>{
+    if(e.target.value&&e.target.validity.valid){$('gs').value=e.target.value;apply(true);update()}
+    else $('total').textContent='Personenzahl von 1 bis '+CONFIG.maxGroup+' eingeben';
+  };
   update();
   $('detail').showModal();
   $('detail').scrollTop=0;
@@ -435,7 +460,8 @@ document.addEventListener('click',e=>{
 });
 $('detail').onclose=()=>{
   const origin=[...$('grid').querySelectorAll('[data-show]')].find(x=>x.dataset.show===current?.k);
-  if(document.activeElement===document.body)(origin||$('q')).focus({preventScroll:true});
+  const at=document.activeElement;  // nach neuem Rendern ist der Auslöser weg; der Fokus steht dann noch im geschlossenen Dialog
+  if(!at||at===document.body||$('detail').contains(at))(origin||$('q')).focus({preventScroll:true});
 };
 $('filterToggle').onclick=()=>{$('filters').hidden=!$('filters').hidden;$('filterToggle').setAttribute('aria-expanded',String(!$('filters').hidden));apply(true)};
 $('filters').onsubmit=e=>e.preventDefault();
@@ -541,6 +567,8 @@ function readState(str){
     if (p.has("acc")) $("acc").checked = p.get("acc") === "1";
     if (p.has("free")) $("free").checked = p.get("free") === "1";
     if (p.has("sort")) $("sort").value = p.get("sort");
+    if (!$("sort").value) $("sort").value = "fit";
+    syncNumbers();
   } catch(e){}
 }
 
@@ -568,19 +596,37 @@ function readState(str){
       " · offene Ressource · Filter lassen sich als Link teilen (Adresszeile kopieren) · Einstellungen bleiben lokal im Browser." +
       (window.EMBEDDED_BUILD ? " · Offline-Ausgabe vom " + window.EMBEDDED_BUILD + " (Daten eingebettet)." : "");
     $("contactLink").href = reportHref("Allgemein");
+    const stale = staleText(cat.catalog_version, DATA);
+    if (stale){
+      const b = document.createElement("b"); b.textContent = "⚠ " + stale;
+      $("staleNote").replaceChildren(b, " Öffnungszeiten und Preise bitte vor dem Ausflug bei der Quelle prüfen.");
+      $("staleNote").hidden = false;
+    }
     $("layout").hidden = false;
 
     ["fit","q","rad","bp","bg","gs","env","tier","dur","sun","acc","free","sort"].forEach(id => {
       // A second render on blur would remove the tapped result before its click.
       $(id).addEventListener($(id).tagName==="SELECT"?"change":"input", apply);
     });
-    $("reset").addEventListener("click", () => {
+    ["gs","bp","bg"].forEach(id => $(id).addEventListener("change", syncNumbers));
+    const toDefaults = () => {
       $("q").value=""; $("rad").value=120; $("bp").value=10; $("bg").value=120; $("gs").value=8;
       $("env").value=""; $("tier").value=""; $("dur").value=""; $("sun").checked=false; $("acc").checked=false; $("free").checked=false; $("sort").value="fit";
       activeThemes.clear(); rain=bus=savedOnly=$("fit").checked=false;
       document.querySelectorAll(".tchip").forEach(b => b.setAttribute("aria-pressed","false"));
+    };
+    $("reset").addEventListener("click", () => {
+      toDefaults();
       try { localStorage.removeItem("sf-state"); } catch(e){}
       apply();
+    });
+    /* Geteilter Link in der bereits offenen Seite (oder Zurück-Taste): Filter aus der Adresse übernehmen.
+       Anker ohne "=" wie der Sprunglink #results sind keine Filter. */
+    addEventListener("hashchange", () => {
+      const h = location.hash.slice(1);
+      if (h && !h.includes("=")) return;
+      if ($("detail").open) $("detail").close();
+      toDefaults(); readState(h); apply();
     });
     document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => {
       const def = PRESETS[b.dataset.p];
