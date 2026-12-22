@@ -25,7 +25,7 @@ den Würzburger Hauptbahnhof als Start und den Zielnamen mit Ort an Google Maps.
 | `sonntagsfinder-vorlagen-offline.html` | Offline-Ausgabe der Vorlagenseite |
 | `make-offline.ps1` | erzeugt beide Offline-Dateien mit Katalog, Layout und Bildern |
 | `check-catalog.mjs` | lokale Plausibilitätsprüfung und Wartungsliste ohne Netzwerkzugriff |
-| `check-seite.mjs` | Tests für Ampel, Gruppenrechnung, Datenstand-Hinweis, geteilte Links und Offline-Stand |
+| `check-seite.mjs` | Tests für Ampel, Winterhinweis, Gruppenrechnung, Datenstand-Hinweis, geteilte Links und Offline-Stand |
 | `check-links.ps1` | Redaktionswerkzeug: prüft alle Quell-/Booking-URLs und listet fällige Reviews |
 | `KANDIDATEN.md` | redaktioneller Arbeitsvorrat auf dem Weg zu ~100 Einträgen (unverifiziert) |
 | `README.md` | dieses Dokument |
@@ -78,6 +78,13 @@ Eine inhaltliche Änderung ist immer eine Änderung an `catalog.json` oder `even
   plausibel belegt ist (Stadtgebiet oder Bahnhalt am Ort). Neue Kategorien zuerst
   hier dokumentieren, dann in `index.html` (Konstante `TAGS`) ergänzen.
 - **Ampel**: rechnet clientseitig gegen Budget pro Person, Budget pro Gruppe und Gruppengröße.
+- **Winterhinweis**: Von Dezember bis März (deutscher Kalendertag) stehen Außenziele mit Wegen in
+  Schluchten, an Wasserfällen, in Wald, Berg und Weinberg oder zu Aussichtspunkten höchstens auf
+  „Vorher prüfen“, mit Hinweis auf Eis, Schnee und mögliche Sperrungen. Ab April entfällt er von selbst.
+  Es ist eine allgemeine Warnung, kein gemeldeter Sperrstatus; echte Sperrungen gehören in den Eintrag.
+  Er greift bei `environment: outdoor`, wenn `activity_type` ein Wort aus `WINTER_TYPE` (`index.html`)
+  enthält, etwa Schlucht, Wasserfall, Wanderung, Gipfel, Aussichtsturm, Rundweg oder Lehrpfad. Bei
+  neuen Zielen darauf achten. Ziele mit `mixed` (z. B. Seilbahn mit Gipfelweg) erfasst er nicht.
 - **Anpassung**: alle Einstellungen werden automatisch **lokal im Browser** gespeichert
   (localStorage, ohne Konto) und beim nächsten Besuch wiederhergestellt. Ein geteilter
   Link (URL-Hash) hat Vorrang vor gespeicherten Einstellungen.

@@ -236,6 +236,16 @@ function mapEntry(a){
   };
 }
 
+/* Winterhinweis: Von Dezember bis März (deutscher Kalendertag) können Wege in Schluchten, an
+   Wasserfällen, im Wald, am Berg und zu Aussichtspunkten vereist, verschneit oder gesperrt sein.
+   Solche Außenziele stehen dann höchstens auf "Vorher prüfen". Es ist eine allgemeine Warnung,
+   kein gemeldeter Sperrstatus. Entscheidend sind environment "outdoor" und activity_type. */
+const WINTER = ["12","01","02","03"].includes(TODAY.slice(5,7));
+const WINTER_TYPE = /schlucht|klamm|wasserf[aä]ll|wander|gipfel|aussichts(turm|berg|ort|punkt|pfad)|\bberg\b|rundweg|lehrpfad|erlebnispfad|naturweg|weinbergsweg|waldrunde|waldspaziergang|mitmachstation/i;
+function winterRisk(it){
+  return WINTER && it.env === "outdoor" && WINTER_TYPE.test(it.ty || "") && !/langlauf/i.test(it.ty);
+}
+
 /* ---------- Dreiwertlogik (clientseitig, gegen die Werte des Besuchers) ---------- */
 function evaluate(it, f){
   const reasons = [];
@@ -262,6 +272,7 @@ function evaluate(it, f){
   else if (it.src === "derived"){ quality = worst(quality,"check"); reasons.push("Sonntag/Kosten redaktionell abgeleitet, nicht amtlich bestätigt"); }
   else if (it.src === "internal"){ quality = worst(quality,"check"); reasons.push("Ortsunabhängige Vorlage – Ort erst auswählen und separat prüfen"); }
   if (it.nR && it.nR <= TODAY){ quality = worst(quality,"check"); reasons.push("Redaktionelles Prüfdatum überschritten – Angaben zuerst neu bestätigen"); }
+  if (winterRisk(it)){ quality = worst(quality,"check"); reasons.push("Winter (Dezember bis März): Eis, Schnee oder Sperrungen möglich – Wegzustand kurz vorher prüfen"); }
   /* "Passt" nur bei ausdrücklich bestätigtem Sonntag; fehlende oder unbekannte Werte nie grün. */
   if (it.sun === "closed"){ quality = "no"; reasons.push("Sonntags oder derzeit geschlossen – siehe Angabe zum Sonntag"); }
   else if (it.sun === "seasonal"){ quality = worst(quality,"check"); reasons.push("Saisonale Öffnung – aktuellen Zeitraum bestätigen"); }

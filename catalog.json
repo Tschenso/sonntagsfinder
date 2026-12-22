@@ -1,6 +1,6 @@
 {
     "schema_version":  2,
-    "catalog_version":  "2026-12-13.1",
+    "catalog_version":  "2026-12-23.1",
     "note":  "Öffentlicher Katalog des Sonntagsfinders Würzburg. Basis: redaktioneller Basiskatalog v1 (2026-07-15.1, 30 Einträge) plus 9 neue Einträge vom 2026-07-17 (6 regionale, 3 Fernziele mit booking_url). Änderungen bitte per Pull-Request, siehe README.",
     "activities":  [
                        {
@@ -1673,34 +1673,34 @@
                            "activity_type":  "Freizeitpark und Bewegung",
                            "locality":  "Zirndorf bei Nürnberg",
                            "distance_from_wuerzburg_km":  90.0,
-                           "cost_status":  "known",
-                           "cost_per_person_cents":  2490,
-                           "additional_costs":  "Nachmittagsticket ab 15 Uhr 21,90 €; Gruppen ab 10 zahlenden Personen 2 € Rabatt pro Person (Hauptsaison); unter 3 Jahren frei (Null-Ticket erforderlich); Eintritt ausschließlich mit Online-Ticket.",
-                           "cost_valid_until":  "2026-10-16",
+                           "cost_status":  "unknown",
+                           "cost_per_person_cents":  null,
+                           "additional_costs":  "Wintersaison: Online-Tagesticket ab 10,90 €, der genaue Tagespreis steht erst im Ticketshop; Schlittschuhverleih 3 € pro Paar. 15.02. bis 14.03.2027: 7,90 €. Ab 15.03.2027: 24,90 €, ab 15 Uhr 21,90 €. Unter 3 Jahren frei (Null-Ticket erforderlich). Eintritt ausschließlich mit Online-Ticket.",
+                           "cost_valid_until":  null,
                            "sunday_status":  "confirmed",
-                           "sunday_text":  "Hauptsaison bis 08.11.2026 täglich 9–19 Uhr (ab 15.09. bis 18 Uhr); danach 10–18 Uhr.",
+                           "sunday_text":  "Wintersaison bis 14.02.2027 täglich 10–18 Uhr, letzter Einlass eine Stunde vorher. Am 24., 25., 26. und 31.12. sowie am 01.01. geschlossen. 15.02. bis 14.03.2027 10–18 Uhr, nur Kletterbereich innen. Ab 15.03.2027 9–19 Uhr.",
                            "environment":  "mixed",
                            "duration_min":  240,
                            "duration_max":  360,
                            "booking_required":  true,
                            "step_free":  null,
                            "accessibility_text":  "Großes Außengelände mit Indoor-Bereichen; konkrete Zugänglichkeit vorab prüfen.",
-                           "preparation_text":  "Online-Tickets vorab kaufen (Pflicht); Wetter, Wechselkleidung und ganzen Tag einplanen.",
+                           "preparation_text":  "Online-Tickets vorab kaufen (Pflicht). Im Winter sind Eisfläche, Magic Trail, HOB-Center und Kletterbereich innen offen, vom Außengelände nur der Magic Trail. Warme Kleidung und Wechselkleidung einplanen.",
                            "plan_b":  "Bei Ausfall: Termin verschieben – für Spontanbesuche zu weit.",
                            "pre_departure_checks":  [
                                                         "Online-Tickets für alle kaufen",
-                                                        "Saisonzeiten prüfen",
+                                                        "Saisonzeiten und Schließtage prüfen",
                                                         "Anfahrt und Rückfahrt planen"
                                                     ],
-                           "source_checked_on":  "2026-07-18",
-                           "next_review_on":  "2026-10-16",
+                           "source_checked_on":  "2026-12-23",
+                           "next_review_on":  "2027-02-15",
                            "booking_url":  "https://www.playmobil-funpark.de/shop",
                            "sources":  [
                                            {
                                                "url":  "https://www.playmobil-funpark.de/en/oeffnungszeiten-preise",
                                                "publisher":  "PLAYMOBIL-FunPark",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-18"
+                                               "checked_on":  "2026-12-23"
                                            },
                                            {
                                                "url":  "https://www.playmobil-funpark.de/",
@@ -2281,10 +2281,10 @@
                                     ],
                            "cost_status":  "known",
                            "cost_per_person_cents":  700,
-                           "additional_costs":  "Kinder 6–18 Jahre 3 €, unter 6 frei; Familienkarte 14 €; Gruppen ab 10 Personen 5 €; nur Barzahlung möglich!",
-                           "cost_valid_until":  "2026-10-17",
-                           "sunday_status":  "confirmed",
-                           "sunday_text":  "Saison 31.03.–31.10.: Di–So und feiertags 10–18 Uhr; im November Sa/So 10–16 Uhr.",
+                           "additional_costs":  "Kinder 6–18 Jahre 3 €, unter 6 frei; Familienkarte (2 Erwachsene, bis 3 Kinder) 14 €; Gruppen ab 10 Personen 5 €; keine Kartenzahlung möglich!",
+                           "cost_valid_until":  "2027-03-23",
+                           "sunday_status":  "closed",
+                           "sunday_text":  "Winterpause: Gebäude und Ausstellungen sind bis zum 22.03.2027 geschlossen. Ab 23.03.2027 Di–So und feiertags 10–18 Uhr, vom 1. bis 28. November an Allerheiligen, Sa und So 10–16 Uhr.",
                            "environment":  "mixed",
                            "duration_min":  90,
                            "duration_max":  180,
@@ -2298,21 +2298,21 @@
                                                         "Saisonzeiten prüfen",
                                                         "Kombination mit Iphofen-Altstadt planen"
                                                     ],
-                           "source_checked_on":  "2026-07-19",
-                           "next_review_on":  "2026-10-17",
+                           "source_checked_on":  "2026-12-23",
+                           "next_review_on":  "2027-03-23",
                            "booking_url":  null,
                            "sources":  [
                                            {
                                                "url":  "https://www.kirchenburgmuseum.de/",
                                                "publisher":  "Kirchenburgmuseum Mönchsondheim",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-23"
                                            },
                                            {
                                                "url":  "https://www.kirchenburgmuseum.de/de/ihr-besuch/eintrittspreise",
                                                "publisher":  "Kirchenburgmuseum Mönchsondheim",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-23"
                                            }
                                        ]
                        },
@@ -2470,10 +2470,10 @@
                                     ],
                            "cost_status":  "known",
                            "cost_per_person_cents":  2100,
-                           "additional_costs":  "Kinder 9,80 € (Online-Aktionskontingent 6 €); Familienkarte 47,50 €, Teilfamilienkarte 26,50 €; Preise gültig ab 01.02.2026.",
-                           "cost_valid_until":  "2026-10-17",
+                           "additional_costs":  "Jugendliche (14–17 Jahre) 15,80 €, Kinder (4–13 Jahre) 9,80 €; Familienkarte 47,50 €, Teilfamilienkarte 26,50 €; Gruppen über 15 Personen 19 €, Jugendliche 14 €, Kinder 7,50 €. Preise gültig ab 01.02.2026.",
+                           "cost_valid_until":  "2027-02-28",
                            "sunday_status":  "confirmed",
-                           "sunday_text":  "Täglich geöffnet, auch sonntags: Sommersaison (29.03.–04.10.2026) 8:30–18 Uhr, letzter Einlass 17:30.",
+                           "sunday_text":  "Täglich geöffnet, auch sonntags. Wintersaison 25.10.2026 bis 28.02.2027: 9–16:30 Uhr, letzter Einlass und Tierhäuser bis 16 Uhr. Am 24.12.2026 nur bis 15 Uhr.",
                            "environment":  "outdoor",
                            "duration_min":  240,
                            "duration_max":  360,
@@ -2485,23 +2485,23 @@
                            "pre_departure_checks":  [
                                                         "Zug- und Tramverbindung planen",
                                                         "Wetter und Kleidung prüfen",
-                                                        "Online-Kinderaktionstickets prüfen"
+                                                        "Letzten Einlass um 16 Uhr einplanen"
                                                     ],
-                           "source_checked_on":  "2026-07-19",
-                           "next_review_on":  "2026-10-17",
+                           "source_checked_on":  "2026-12-23",
+                           "next_review_on":  "2027-03-01",
                            "booking_url":  null,
                            "sources":  [
                                            {
                                                "url":  "https://tiergarten.nuernberg.de/en/your-visit/admission-fees",
                                                "publisher":  "Tiergarten Nürnberg",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-23"
                                            },
                                            {
                                                "url":  "https://tiergarten.nuernberg.de/en/your-visit/opening-times",
                                                "publisher":  "Tiergarten Nürnberg",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-23"
                                            }
                                        ]
                        },

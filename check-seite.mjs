@@ -84,6 +84,28 @@ test('Geteilter Link wirkt auch in der bereits offenen Seite', async () => {
   assert.equal(els.gs.value, '20', 'Sprunglink darf Filter nicht verwerfen');
 });
 
+test('Winterhinweis: Außenziele von Dezember bis März nie ohne Warnung grün, ab April wieder frei', async () => {
+  const state = async (today, extra) => (await open({today})).run(`evaluate(mapEntry(${JSON.stringify({...base, next_review_on: '2027-12-31', environment: 'outdoor', activity_type: 'Schlucht und Wanderung', ...extra})}), readFilters())`);
+  for (const [today, winter] of [['2026-11-30', false], ['2026-12-01', true], ['2026-12-23', true], ['2027-03-31', true], ['2027-04-01', false], ['2027-04-15', false]]) {
+    const ev = await state(today);
+    assert.equal(ev.state, winter ? 'check' : 'ok', today);
+    assert.equal(ev.reasons.some(r => /Eis, Schnee oder Sperrungen möglich/.test(r)), winter, today);
+  }
+  assert.equal((await state('2026-12-23', {environment: 'indoor'})).state, 'ok');
+  assert.equal((await state('2026-12-23', {activity_type: 'Park und Spaziergang'})).state, 'ok');
+  assert.equal((await state('2026-12-23', {sunday_status: 'closed'})).state, 'no', 'Der Hinweis darf keine Schließung überdecken');
+});
+
+test('Winterhinweis trifft im Katalog Wege in Wald, Berg und Weinberg, nicht Parks und Altstädte', async () => {
+  const {run} = await open({today: '2026-12-23'});
+  const hits = JSON.parse(run('JSON.stringify(DATA.filter(winterRisk).map(it => it.k))'));
+  for (const key of ['gramschatzer-pfade', 'steinbachtal-runde', 'wasserkuppe', 'kreuzberg-rhoen', 'mainschleife-volkach', 'baumwipfelpfad-steigerwald', 'randersacker-terroir-f'])
+    assert.ok(hits.includes(key), key + ' fehlt');
+  for (const key of ['hofgarten-residenz', 'lgs-park-hubland', 'bamberg-altstadt', 'wildpark-klaushof', 'eisbahn-wuerzburg', 'nautiland'])
+    assert.ok(!hits.includes(key), key + ' gehört nicht dazu');
+  assert.deepEqual(JSON.parse(run('JSON.stringify(DATA.filter(it => winterRisk(it) && evaluate(it, readFilters()).state === "ok").map(it => it.k))')), []);
+});
+
 test('Entfernungen stehen mit Komma', async () => {
   const {els} = await open({activities: [base]});
   assert.match(els.grid.innerHTML, /1,5 km/);

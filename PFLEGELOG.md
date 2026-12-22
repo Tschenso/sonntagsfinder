@@ -7,6 +7,14 @@ abgearbeiteten Reviews bzw. Befunde.
 
 ---
 
+## 23.12.2026 · Katalog 2026-12-23.1
+
+- Kein vollständiger Pflegelauf. Nur drei Ziele an den Betreiberseiten geprüft, 83 von 100 bleiben fällig. Der Hinweis oben auf der Seite nennt das weiterhin.
+- PLAYMOBIL-FunPark: Wintersaison bis 14.02.2027 täglich 10–18 Uhr, Schließtage 24. bis 26.12., 31.12. und 01.01., eingeschränktes Angebot. Der Betreiber nennt nur „ab 10,90 €“. Der Preis steht deshalb auf „unklar“ und nicht als fester Planwert.
+- Tiergarten Nürnberg: Winterzeiten bis 28.02.2027, am 24.12. bis 15 Uhr. Preise bestätigt. Das frühere Online-Kontingent für Kinder steht nicht mehr auf der Preisseite und ist entfernt.
+- Kirchenburgmuseum Mönchsondheim: Winterpause bis 22.03.2027, wieder geöffnet ab 23.03.2027. Bis dahin „Passt nicht“.
+- Neuer Winterhinweis für 14 Außenziele von Dezember bis März (Regel in der README). „Passt“ heute 6 statt 7 Ziele. Nur die Quellen dieser drei Ziele geöffnet, kein vollständiger Linktest.
+
 ## 13.12.2026 · Katalog 2026-12-13.1
 
 - 100 Ausflugsziele und 15 Vorlagen. Neu sind VKU-Galerie Spitäle, BBK-Galerie und Wildpark Klaushof. Entfernungen ab Hauptbahnhof und Aufenthaltszeiten sind Planwerte. Bei Galerien gelten Ausstellungspausen. Zwei befristete Dezemberhinweise sind in events.json erfasst.
