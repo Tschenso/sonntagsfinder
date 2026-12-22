@@ -126,7 +126,7 @@
 <body>
 <script>window.EMBEDDED_CATALOG = {
     "schema_version":  2,
-    "catalog_version":  "2026-12-11.1",
+    "catalog_version":  "2026-12-23.1",
     "note":  "Öffentlicher Katalog des Sonntagsfinders Würzburg. Basis: redaktioneller Basiskatalog v1 (2026-07-15.1, 30 Einträge) plus 9 neue Einträge vom 2026-07-17 (6 regionale, 3 Fernziele mit booking_url). Änderungen bitte per Pull-Request, siehe README.",
     "activities":  [
                        {
@@ -145,7 +145,7 @@
                            "additional_costs":  "",
                            "cost_valid_until":  null,
                            "sunday_status":  "confirmed",
-                           "sunday_text":  "Ganzjährig täglich ab 8 Uhr bis Dunkelheit, spätestens 20 Uhr.",
+                           "sunday_text":  "Täglich bis zum Einbruch der Dunkelheit, spätestens bis 20 Uhr. Im Winter die Runde früh beginnen.",
                            "environment":  "outdoor",
                            "duration_min":  60,
                            "duration_max":  120,
@@ -159,15 +159,21 @@
                                                         "Wetter und Trinkwasser klären",
                                                         "Rückfahrt prüfen"
                                                     ],
-                           "source_checked_on":  "2026-07-14",
-                           "next_review_on":  "2026-10-12",
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2027-03-13",
                            "booking_url":  null,
                            "sources":  [
                                            {
-                                               "url":  "https://www.schloesser.bayern.de/deutsch/garten/objekte/wu_res.htm",
-                                               "publisher":  "Bayerische Schlösserverwaltung",
+                                               "url":  "https://www.residenz-wuerzburg.de/deutsch/tourist/oeffnung.htm",
+                                               "publisher":  "Bayerische Schlösserverwaltung · Öffnung",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-14"
+                                               "checked_on":  "2026-12-13"
+                                           },
+                                           {
+                                               "url":  "https://www.residenz-wuerzburg.de/deutsch/tourist/eintritt.htm",
+                                               "publisher":  "Bayerische Schlösserverwaltung · Eintritt",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -227,32 +233,46 @@
                            "distance_from_wuerzburg_km":  2.0,
                            "cost_status":  "known",
                            "cost_per_person_cents":  500,
-                           "additional_costs":  "Bis 18 Jahre und am ersten Sonntag nach aktueller Tarifangabe günstiger oder frei; Alters- und Stichtagsregel prüfen.",
-                           "cost_valid_until":  "2026-10-12",
+                           "group_min_people":  20,
+                           "group_per_person_cents":  300,
+                           "additional_costs":  "Regulär 5 €, ermäßigt 3 € (auch für Gruppen ab 20 Personen). Bis 18 Jahre frei. Am ersten Sonntag im Monat ist der Eintritt für alle frei. Schulklassen mit Führung und Material 60 €, zwei Begleitpersonen frei.",
+                           "cost_valid_until":  "2027-03-13",
                            "sunday_status":  "confirmed",
-                           "sunday_text":  "Sonntag 11 bis 18 Uhr.",
+                           "sunday_text":  "Sonntags 11–18 Uhr. Am 24., 25. und 31. Dezember sowie am Faschingsdienstag geschlossen.",
                            "environment":  "indoor",
                            "duration_min":  90,
                            "duration_max":  180,
                            "booking_required":  false,
                            "step_free":  true,
-                           "accessibility_text":  "Rampe, automatische Tür, Aufzüge und stufenfreie Toilette.",
-                           "preparation_text":  "Sonderausstellungen, Taschenregel und den zutreffenden Tarif prüfen.",
+                           "accessibility_text":  "Rampe am Eingang, barrierefreie Aufzüge und Toiletten. Alle Bereiche sind mit dem Rollstuhl erreichbar.",
+                           "preparation_text":  "Ab Hauptbahnhof ca. 15 Minuten zu Fuß. Alternativ Bus 13 oder Straßenbahn bis Congress Centrum. Sonntagsfahrplan prüfen.",
                            "plan_b":  "Kurzer Mainspaziergang, falls das Museum voll ist.",
                            "pre_departure_checks":  [
                                                         "Ersten Sonntag und Tarif prüfen",
                                                         "Sonderausstellungen prüfen",
                                                         "Hausregeln ansehen"
                                                     ],
-                           "source_checked_on":  "2026-07-14",
-                           "next_review_on":  "2026-10-12",
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2027-03-13",
                            "booking_url":  null,
                            "sources":  [
                                            {
-                                               "url":  "https://www.kulturspeicher.de/besuch/518375.Oeffnungszeiten-und-Eintritt.html",
-                                               "publisher":  "Museum im Kulturspeicher",
+                                               "url":  "https://www.kulturspeicher.de/besuch/549687.Oeffnungszeiten-und-Eintritt.html",
+                                               "publisher":  "Museum im Kulturspeicher · Eintritt",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-14"
+                                               "checked_on":  "2026-12-13"
+                                           },
+                                           {
+                                               "url":  "https://www.kulturspeicher.de/leichte-sprache/barrierefreiheit-im-museum/index.html",
+                                               "publisher":  "MiK · Barrierefreiheit",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
+                                           },
+                                           {
+                                               "url":  "https://www.kulturspeicher.de/besuch/518378.Anreise.html",
+                                               "publisher":  "MiK · Anfahrt",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -314,16 +334,16 @@
                            "distance_from_wuerzburg_km":  1.0,
                            "cost_status":  "free",
                            "cost_per_person_cents":  0,
-                           "additional_costs":  "",
+                           "additional_costs":  "Freier Eintritt. Gruppenführungen vorab vereinbaren.",
                            "cost_valid_until":  null,
                            "sunday_status":  "seasonal",
-                           "sunday_text":  "So 10–13:30 Uhr; Antikensammlung und Gemäldegalerie öffnen im wöchentlichen Wechsel – Kalender prüfen. Montags geschlossen, letzter Einlass 30 Min. vor Schluss.",
+                           "sunday_text":  "Sonntags 10–13.30 Uhr, letzter Einlass um 13 Uhr. Antikensammlung und Gemäldegalerie wechseln wöchentlich. Kalender prüfen.",
                            "environment":  "indoor",
                            "duration_min":  60,
                            "duration_max":  120,
                            "booking_required":  null,
                            "step_free":  true,
-                           "accessibility_text":  "Fahrstuhlzugang über den ausgewiesenen Hofzugang beschrieben.",
+                           "accessibility_text":  "Zugang durch den Innenhof neben der Hofkirche. Die Ausstellungsräume im 2. und 3. Stock sind mit dem Fahrstuhl erreichbar.",
                            "preparation_text":  "Geöffnete Sammlung im Online-Kalender bestätigen; letzter Einlass 30 Minuten vor Schließung.",
                            "plan_b":  "Hofgarten der Residenz oder MiK.",
                            "pre_departure_checks":  [
@@ -331,15 +351,15 @@
                                                         "Fahrstuhlzugang bestätigen",
                                                         "Ersatzprogramm bereithalten"
                                                     ],
-                           "source_checked_on":  "2026-07-27",
-                           "next_review_on":  "2026-10-25",
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2027-03-13",
                            "booking_url":  null,
                            "sources":  [
                                            {
                                                "url":  "https://www.martinvonwagner-museum.com/service",
                                                "publisher":  "Martin von Wagner Museum",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-27"
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -357,32 +377,38 @@
                            "distance_from_wuerzburg_km":  4.0,
                            "cost_status":  "free",
                            "cost_per_person_cents":  0,
-                           "additional_costs":  "Spende freiwillig.",
+                           "additional_costs":  "Regulärer Besuch frei, Spenden willkommen. Sonderveranstaltungen ausgenommen. Führung nach Anmeldung (90 Minuten) ab 10 Personen 8 € pro Person, kleinere Gruppen pauschal 80 €.",
                            "cost_valid_until":  null,
                            "sunday_status":  "confirmed",
-                           "sunday_text":  "Sonntag 14 bis 17 Uhr.",
+                           "sunday_text":  "Sonntags und mittwochs 14–17 Uhr. Sonderveranstaltungen separat prüfen.",
                            "environment":  "indoor",
                            "duration_min":  60,
                            "duration_max":  120,
                            "booking_required":  false,
                            "step_free":  true,
                            "accessibility_text":  "Erdgeschoss, Rampe und automatische Tür; Toilette separat prüfen.",
-                           "preparation_text":  "Verbindung zum Campus und tagesaktuelle Hinweise prüfen.",
+                           "preparation_text":  "Bus bis Universitätsbibliothek oder Campusbrücke, dann zu Fuß der Beschilderung zum Campus Süd folgen. Sonntagsfahrplan prüfen.",
                            "plan_b":  "Planetenweg bei trockenem Wetter.",
                            "pre_departure_checks":  [
                                                         "Tageshinweise prüfen",
                                                         "Rückfahrt klären",
                                                         "Toilettenzugang bei Bedarf prüfen"
                                                     ],
-                           "source_checked_on":  "2026-07-14",
-                           "next_review_on":  "2026-10-12",
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2027-03-13",
                            "booking_url":  null,
                            "sources":  [
                                            {
                                                "url":  "https://www.uni-wuerzburg.de/einrichtungen/museen/mineralogisches-museum/",
-                                               "publisher":  "Universität Würzburg",
+                                               "publisher":  "Universität Würzburg · Museum",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-14"
+                                               "checked_on":  "2026-12-13"
+                                           },
+                                           {
+                                               "url":  "https://www.uni-wuerzburg.de/einrichtungen/museen/mineralogisches-museum/fuehrungen/einzelbesucher-und-gruppen/",
+                                               "publisher":  "Universität Würzburg · Gruppenführungen",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -1469,38 +1495,38 @@
                                         "ohne-auto"
                                     ],
                            "title":  "Botanischer Garten der Universität",
-                           "summary":  "Rund 9.000 Pflanzenarten in Freiland und Gewächshäusern; ruhiger, kostenloser Ganzjahresort.",
+                           "summary":  "Wegen Bauarbeiten derzeit geschlossen. Keine freie Gartenrunde einplanen.",
                            "activity_type":  "Garten und Naturkunde",
                            "locality":  "Würzburg, Julius-von-Sachs-Platz",
                            "distance_from_wuerzburg_km":  3.0,
                            "cost_status":  "free",
                            "cost_per_person_cents":  0,
-                           "additional_costs":  "",
+                           "additional_costs":  "Der regulär freie Zugang ist ausgesetzt. Für Führungen und Sonderprogramme Kosten erfragen.",
                            "cost_valid_until":  null,
-                           "sunday_status":  "confirmed",
-                           "sunday_text":  "Täglich auch sonn- und feiertags; Freiland April–September 8–18 Uhr, Oktober–März 8–16 Uhr; Gewächshäuser kürzer.",
+                           "sunday_status":  "closed",
+                           "sunday_text":  "Aktuell wegen Bauarbeiten geschlossen. Nur das angekündigte Programm und vereinbarte Führungen laufen weiter.",
                            "environment":  "mixed",
                            "duration_min":  60,
                            "duration_max":  120,
-                           "booking_required":  false,
+                           "booking_required":  null,
                            "step_free":  null,
                            "accessibility_text":  "Wege überwiegend befestigt; Gewächshaus- und Toilettenzugang vorab prüfen.",
-                           "preparation_text":  "Saisonzeiten und aktuelle Hinweise der Universität prüfen; keine Pflanzen entnehmen.",
-                           "plan_b":  "Bei schlechtem Wetter Gewächshäuser oder Mineralogisches Museum.",
+                           "preparation_text":  "Vor einem freien Besuch die Wiedereröffnung auf der Universitätsseite bestätigen. Für Führungen vorab anfragen.",
+                           "plan_b":  "Alternativ das Mineralogische Museum am Hubland prüfen.",
                            "pre_departure_checks":  [
-                                                        "Saisonale Schließzeit prüfen",
-                                                        "Gewächshausöffnung prüfen",
-                                                        "Rückfahrt klären"
+                                                        "Ist die Wiedereröffnung bestätigt?",
+                                                        "Bei Sonderterminen Teilnahme und Kosten klären",
+                                                        "Rückfahrt prüfen"
                                                     ],
-                           "source_checked_on":  "2026-07-17",
-                           "next_review_on":  "2026-10-15",
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2026-12-18",
                            "booking_url":  null,
                            "sources":  [
                                            {
                                                "url":  "https://www.uni-wuerzburg.de/einrichtungen/bgw/",
                                                "publisher":  "Universität Würzburg",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-17"
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -1732,32 +1758,34 @@
                            "distance_from_wuerzburg_km":  105.0,
                            "cost_status":  "known",
                            "cost_per_person_cents":  1200,
-                           "additional_costs":  "Ermäßigt (3–18 Jahre, Studierende u. a.) 6 €; Science Dome separat 6 €/4 €; freitags 50 % Rabatt; Gruppen ab 12 Personen 11 €/5 € und nur telefonisch oder per E-Mail reservieren.",
-                           "cost_valid_until":  "2026-10-15",
+                           "group_min_people":  12,
+                           "group_per_person_cents":  1100,
+                           "additional_costs":  "Ermäßigt 6 €. Science Dome separat 6 € oder ermäßigt 4 €. Gruppen ab 12 Personen 11 € oder ermäßigt 5 € pro Person. Gruppen direkt beim InfoService reservieren.",
+                           "cost_valid_until":  "2027-03-13",
                            "sunday_status":  "confirmed",
-                           "sunday_text":  "Samstag/Sonntag/Feiertage 10–18 Uhr; einzelne Schließtage (u. a. 14.–17.09.2026) beachten.",
+                           "sunday_text":  "Am Wochenende 10–18 Uhr. Geschlossen am 24., 25. und 31. Dezember sowie am 1. Januar. Weitere Schließtage auf der Website prüfen.",
                            "environment":  "indoor",
                            "duration_min":  180,
                            "duration_max":  300,
                            "booking_required":  true,
                            "step_free":  null,
                            "accessibility_text":  "Konkrete Zugangsbedarfe vor Besuch mit dem Betreiber klären.",
-                           "preparation_text":  "Gruppenreservierung telefonisch/per E-Mail; Anfahrt (Bahn möglich) und Tagesplan festlegen.",
+                           "preparation_text":  "Für die Weihnachtsferien empfiehlt die experimenta eine Reservierung. Größere Gruppen telefonisch oder per E-Mail anmelden.",
                            "plan_b":  "Bei Ausfall: Termin verschieben – für Spontanbesuche zu weit.",
                            "pre_departure_checks":  [
                                                         "Gruppenreservierung bestätigen",
                                                         "Schließtage prüfen",
                                                         "Zugverbindung und Rückfahrt planen"
                                                     ],
-                           "source_checked_on":  "2026-08-09",
-                           "next_review_on":  "2026-10-15",
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2027-03-13",
                            "booking_url":  "https://shop.experimenta.science",
                            "sources":  [
                                            {
                                                "url":  "https://www.experimenta.science/besuchen/oeffnungszeiten-eintrittspreise/",
                                                "publisher":  "experimenta gGmbH",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-20"
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -1771,34 +1799,34 @@
                            "activity_type":  "Freizeitpark und Bewegung",
                            "locality":  "Zirndorf bei Nürnberg",
                            "distance_from_wuerzburg_km":  90.0,
-                           "cost_status":  "known",
-                           "cost_per_person_cents":  2490,
-                           "additional_costs":  "Nachmittagsticket ab 15 Uhr 21,90 €; Gruppen ab 10 zahlenden Personen 2 € Rabatt pro Person (Hauptsaison); unter 3 Jahren frei (Null-Ticket erforderlich); Eintritt ausschließlich mit Online-Ticket.",
-                           "cost_valid_until":  "2026-10-16",
+                           "cost_status":  "unknown",
+                           "cost_per_person_cents":  null,
+                           "additional_costs":  "Wintersaison: Online-Tagesticket ab 10,90 €, der genaue Tagespreis steht erst im Ticketshop; Schlittschuhverleih 3 € pro Paar. 15.02. bis 14.03.2027: 7,90 €. Ab 15.03.2027: 24,90 €, ab 15 Uhr 21,90 €. Unter 3 Jahren frei (Null-Ticket erforderlich). Eintritt ausschließlich mit Online-Ticket.",
+                           "cost_valid_until":  null,
                            "sunday_status":  "confirmed",
-                           "sunday_text":  "Hauptsaison bis 08.11.2026 täglich 9–19 Uhr (ab 15.09. bis 18 Uhr); danach 10–18 Uhr.",
+                           "sunday_text":  "Wintersaison bis 14.02.2027 täglich 10–18 Uhr, letzter Einlass eine Stunde vorher. Am 24., 25., 26. und 31.12. sowie am 01.01. geschlossen. 15.02. bis 14.03.2027 10–18 Uhr, nur Kletterbereich innen. Ab 15.03.2027 9–19 Uhr.",
                            "environment":  "mixed",
                            "duration_min":  240,
                            "duration_max":  360,
                            "booking_required":  true,
                            "step_free":  null,
                            "accessibility_text":  "Großes Außengelände mit Indoor-Bereichen; konkrete Zugänglichkeit vorab prüfen.",
-                           "preparation_text":  "Online-Tickets vorab kaufen (Pflicht); Wetter, Wechselkleidung und ganzen Tag einplanen.",
+                           "preparation_text":  "Online-Tickets vorab kaufen (Pflicht). Im Winter sind Eisfläche, Magic Trail, HOB-Center und Kletterbereich innen offen, vom Außengelände nur der Magic Trail. Warme Kleidung und Wechselkleidung einplanen.",
                            "plan_b":  "Bei Ausfall: Termin verschieben – für Spontanbesuche zu weit.",
                            "pre_departure_checks":  [
                                                         "Online-Tickets für alle kaufen",
-                                                        "Saisonzeiten prüfen",
+                                                        "Saisonzeiten und Schließtage prüfen",
                                                         "Anfahrt und Rückfahrt planen"
                                                     ],
-                           "source_checked_on":  "2026-07-18",
-                           "next_review_on":  "2026-10-16",
+                           "source_checked_on":  "2026-12-23",
+                           "next_review_on":  "2027-02-15",
                            "booking_url":  "https://www.playmobil-funpark.de/shop",
                            "sources":  [
                                            {
                                                "url":  "https://www.playmobil-funpark.de/en/oeffnungszeiten-preise",
                                                "publisher":  "PLAYMOBIL-FunPark",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-18"
+                                               "checked_on":  "2026-12-23"
                                            },
                                            {
                                                "url":  "https://www.playmobil-funpark.de/",
@@ -2379,10 +2407,10 @@
                                     ],
                            "cost_status":  "known",
                            "cost_per_person_cents":  700,
-                           "additional_costs":  "Kinder 6–18 Jahre 3 €, unter 6 frei; Familienkarte 14 €; Gruppen ab 10 Personen 5 €; nur Barzahlung möglich!",
-                           "cost_valid_until":  "2026-10-17",
-                           "sunday_status":  "confirmed",
-                           "sunday_text":  "Saison 31.03.–31.10.: Di–So und feiertags 10–18 Uhr; im November Sa/So 10–16 Uhr.",
+                           "additional_costs":  "Kinder 6–18 Jahre 3 €, unter 6 frei; Familienkarte (2 Erwachsene, bis 3 Kinder) 14 €; Gruppen ab 10 Personen 5 €; keine Kartenzahlung möglich!",
+                           "cost_valid_until":  "2027-03-23",
+                           "sunday_status":  "closed",
+                           "sunday_text":  "Winterpause: Gebäude und Ausstellungen sind bis zum 22.03.2027 geschlossen. Ab 23.03.2027 Di–So und feiertags 10–18 Uhr, vom 1. bis 28. November an Allerheiligen, Sa und So 10–16 Uhr.",
                            "environment":  "mixed",
                            "duration_min":  90,
                            "duration_max":  180,
@@ -2396,21 +2424,21 @@
                                                         "Saisonzeiten prüfen",
                                                         "Kombination mit Iphofen-Altstadt planen"
                                                     ],
-                           "source_checked_on":  "2026-07-19",
-                           "next_review_on":  "2026-10-17",
+                           "source_checked_on":  "2026-12-23",
+                           "next_review_on":  "2027-03-23",
                            "booking_url":  null,
                            "sources":  [
                                            {
                                                "url":  "https://www.kirchenburgmuseum.de/",
                                                "publisher":  "Kirchenburgmuseum Mönchsondheim",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-23"
                                            },
                                            {
                                                "url":  "https://www.kirchenburgmuseum.de/de/ihr-besuch/eintrittspreise",
                                                "publisher":  "Kirchenburgmuseum Mönchsondheim",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-23"
                                            }
                                        ]
                        },
@@ -2568,10 +2596,10 @@
                                     ],
                            "cost_status":  "known",
                            "cost_per_person_cents":  2100,
-                           "additional_costs":  "Kinder 9,80 € (Online-Aktionskontingent 6 €); Familienkarte 47,50 €, Teilfamilienkarte 26,50 €; Preise gültig ab 01.02.2026.",
-                           "cost_valid_until":  "2026-10-17",
+                           "additional_costs":  "Jugendliche (14–17 Jahre) 15,80 €, Kinder (4–13 Jahre) 9,80 €; Familienkarte 47,50 €, Teilfamilienkarte 26,50 €; Gruppen über 15 Personen 19 €, Jugendliche 14 €, Kinder 7,50 €. Preise gültig ab 01.02.2026.",
+                           "cost_valid_until":  "2027-02-28",
                            "sunday_status":  "confirmed",
-                           "sunday_text":  "Täglich geöffnet, auch sonntags: Sommersaison (29.03.–04.10.2026) 8:30–18 Uhr, letzter Einlass 17:30.",
+                           "sunday_text":  "Täglich geöffnet, auch sonntags. Wintersaison 25.10.2026 bis 28.02.2027: 9–16:30 Uhr, letzter Einlass und Tierhäuser bis 16 Uhr. Am 24.12.2026 nur bis 15 Uhr.",
                            "environment":  "outdoor",
                            "duration_min":  240,
                            "duration_max":  360,
@@ -2583,23 +2611,23 @@
                            "pre_departure_checks":  [
                                                         "Zug- und Tramverbindung planen",
                                                         "Wetter und Kleidung prüfen",
-                                                        "Online-Kinderaktionstickets prüfen"
+                                                        "Letzten Einlass um 16 Uhr einplanen"
                                                     ],
-                           "source_checked_on":  "2026-07-19",
-                           "next_review_on":  "2026-10-17",
+                           "source_checked_on":  "2026-12-23",
+                           "next_review_on":  "2027-03-01",
                            "booking_url":  null,
                            "sources":  [
                                            {
                                                "url":  "https://tiergarten.nuernberg.de/en/your-visit/admission-fees",
                                                "publisher":  "Tiergarten Nürnberg",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-23"
                                            },
                                            {
                                                "url":  "https://tiergarten.nuernberg.de/en/your-visit/opening-times",
                                                "publisher":  "Tiergarten Nürnberg",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-23"
                                            }
                                        ]
                        },
@@ -3745,7 +3773,7 @@
                        {
                            "seed_key":  "schwarzes-moor",
                            "title":  "Schwarzes Moor (Rhön)",
-                           "summary":  "Hochmoor im UNESCO-Biosphärenreservat: rollstuhlgeeigneter Bohlenrundweg (ca. 2,5 km) mit 17-Meter-Aussichtsturm.",
+                           "summary":  "Winterruhe im Hochmoor. Der Naturlehrpfad und der Aussichtsturm sind gesperrt.",
                            "activity_type":  "Naturlehrpfad",
                            "locality":  "Fladungen, Dreiländereck",
                            "distance_from_wuerzburg_km":  100.0,
@@ -3757,36 +3785,36 @@
                            "cost_per_person_cents":  0,
                            "additional_costs":  "",
                            "cost_valid_until":  null,
-                           "sunday_status":  "seasonal",
-                           "sunday_text":  "Bohlenpfad frei zugänglich; bei Schnee und Eis gesperrt (typischerweise November–April).",
+                           "sunday_status":  "closed",
+                           "sunday_text":  "Vom 16. November 2026 bis voraussichtlich 15. März 2027 gesperrt. Wiederöffnung beim Biosphärenreservat prüfen.",
                            "environment":  "outdoor",
                            "duration_min":  90,
                            "duration_max":  150,
                            "booking_required":  false,
                            "step_free":  true,
                            "accessibility_text":  "Bohlenweg laut Biosphärenreservat auch für Rollstühle geeignet.",
-                           "preparation_text":  "Auf dem Pfad bleiben (Schutzgebiet); gut mit dem Freilandmuseum Fladungen kombinierbar; Anfahrt mit dem Auto.",
-                           "plan_b":  "Freilandmuseum Fladungen.",
+                           "preparation_text":  "Während der Winterruhe ein anderes Ziel wählen. Erst nach Freigabe den markierten Bohlenweg nutzen.",
+                           "plan_b":  "Als Alternative einen Besuch im Mineralogischen Museum in Würzburg prüfen.",
                            "pre_departure_checks":  [
                                                         "Wintersperrung prüfen",
                                                         "Wetterfeste Kleidung",
                                                         "Schutzgebietsregeln beachten"
                                                     ],
-                           "source_checked_on":  "2026-07-19",
-                           "next_review_on":  "2026-10-17",
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2027-01-12",
                            "booking_url":  null,
                            "sources":  [
                                            {
                                                "url":  "https://www.biosphaerenreservat-rhoen.de/wissen/lehr-und-naturpfade/naturlehrpfad-schwarzes-moor",
                                                "publisher":  "Biosphärenreservat Rhön",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-13"
                                            },
                                            {
                                                "url":  "https://www.baysf.de/schwarzes-moor/",
                                                "publisher":  "Bayerische Staatsforsten",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -4218,33 +4246,33 @@
                                         "museum-kultur"
                                     ],
                            "cost_status":  "known",
-                           "cost_per_person_cents":  200,
-                           "additional_costs":  "Unter 15 Jahren, Schüler und Azubis frei; Gruppenführungen nach Vereinbarung.",
-                           "cost_valid_until":  "2026-10-17",
+                           "cost_per_person_cents":  300,
+                           "additional_costs":  "Unter 18 Jahren sowie für Schülerinnen, Schüler und Studierende frei. Gruppenführungen ab fünf Personen mit Anmeldung kosten 20 € je Führungskraft plus 2 € pro Person. Schulklassen haben freien Eintritt.",
+                           "cost_valid_until":  "2027-01-12",
                            "sunday_status":  "seasonal",
-                           "sunday_text":  "Nur Saison März–Oktober und nur 14-tägig sonntags 14–16 Uhr – Termin unbedingt vorab prüfen!",
+                           "sunday_text":  "Etwa April bis Oktober an ausgewählten Sonntagen von 14–16 Uhr. Gruppenführungen ganzjährig nach Anmeldung möglich.",
                            "environment":  "indoor",
                            "duration_min":  60,
                            "duration_max":  120,
                            "booking_required":  false,
                            "step_free":  null,
                            "accessibility_text":  "Historisches Schloss; Zugänglichkeit erfragen.",
-                           "preparation_text":  "Geöffneten Sonntag im Veranstaltungskalender prüfen (nur jede zweite Woche); mit Gramschatzer Wald kombinierbar.",
+                           "preparation_text":  "Öffnungstermin im Veranstaltungskalender prüfen oder Gruppenführung vereinbaren.",
                            "plan_b":  "Sinneswandeln und Zahlenwald (Gramschatzer Wald).",
                            "pre_departure_checks":  [
                                                         "Offenen Sonntag im Kalender prüfen",
                                                         "Bargeld mitnehmen",
                                                         "Kombiziel planen"
                                                     ],
-                           "source_checked_on":  "2026-07-19",
-                           "next_review_on":  "2026-10-17",
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2027-01-12",
                            "booking_url":  null,
                            "sources":  [
                                            {
                                                "url":  "https://www.schloss-grumbach.de/museen",
                                                "publisher":  "Schlossmuseen Rimpar",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -4356,11 +4384,13 @@
                                         "regenfest"
                                     ],
                            "cost_status":  "known",
-                           "cost_per_person_cents":  600,
-                           "additional_costs":  "Kinder/Jugendliche bis 16: 2 €, unter 6 frei; ermäßigt 3,50 €; Familienkarte 12 €; Gruppen ab 10: 5 €.",
-                           "cost_valid_until":  "2026-10-17",
+                           "cost_per_person_cents":  800,
+                           "group_min_people":  10,
+                           "group_per_person_cents":  600,
+                           "additional_costs":  "Saisontarif 2027 für Erwachsene 8 €, ab 10 Personen 6 € pro Person. Ermäßigt 4 €, Kinder und Jugendliche bis 16 Jahre 3 €, bis 6 Jahre frei. Familienkarte 16 € für zwei Erwachsene und bis zu drei Kinder.",
+                           "cost_valid_until":  "2027-01-12",
                            "sunday_status":  "seasonal",
-                           "sunday_text":  "Museumssaison ca. Ende März–Anfang November: Sa/So und feiertags 11–17 Uhr (Di–Fr 14–17); montags geschlossen.",
+                           "sunday_text":  "Winterpause mit Sonderöffnung am 12. und 13. Dezember 2026 von 13–19 Uhr. Reguläre Saison vom 27. März bis 7. November 2027, sonntags 11–17 Uhr. Für Sonderöffnungen Preise gesondert prüfen.",
                            "environment":  "indoor",
                            "duration_min":  90,
                            "duration_max":  180,
@@ -4374,15 +4404,15 @@
                                                         "Sonderausstellung prüfen",
                                                         "Anfahrt planen"
                                                     ],
-                           "source_checked_on":  "2026-07-19",
-                           "next_review_on":  "2026-10-17",
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2027-01-12",
                            "booking_url":  null,
                            "sources":  [
                                            {
-                                               "url":  "https://museen-schloss-aschach.de/de/besuch/oeffnungszeiten-und-preise",
+                                               "url":  "https://museen-schloss-aschach.de/de/besuch/oeffnungszeiten-und-preise-winterzeit",
                                                "publisher":  "Museen Schloss Aschach (Bezirk Unterfranken)",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -4638,10 +4668,10 @@
                                     ],
                            "cost_status":  "unknown",
                            "cost_per_person_cents":  null,
-                           "additional_costs":  "Preise nach Körpergröße gestaffelt, auf der offiziellen Seite nur als Bild/Shop – vorab prüfen",
+                           "additional_costs":  "Den aktuellen Tarif für die Gruppe auf der Preisseite und im Ticketshop prüfen.",
                            "cost_valid_until":  null,
                            "sunday_status":  "seasonal",
-                           "sunday_text":  "In der Saison in der Regel täglich geöffnet; konkrete Öffnungstage stehen nur im Bildkalender der offiziellen Seite – vorab prüfen. Halloween 09.10.–08.11.2026.",
+                           "sunday_text":  "Saisonbetrieb. Den gewünschten Sonntag im aktuellen Öffnungskalender bestätigen und wetterbedingte Änderungen beachten.",
                            "environment":  "outdoor",
                            "duration_min":  240,
                            "duration_max":  480,
@@ -4655,21 +4685,21 @@
                                                         "Onlineticket-Preise vergleichen",
                                                         "Wetter prüfen"
                                                     ],
-                           "source_checked_on":  "2026-07-19",
-                           "next_review_on":  "2026-10-17",
-                           "booking_url":  "https://shop.freizeit-land.de/",
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2027-01-12",
+                           "booking_url":  "https://freizeitland.palmana.eu/",
                            "sources":  [
                                            {
                                                "url":  "https://freizeit-land.de/oeffnungszeiten/",
                                                "publisher":  "Freizeit-Land Geiselwind",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-13"
                                            },
                                            {
                                                "url":  "https://freizeit-land.de/preise/",
                                                "publisher":  "Freizeit-Land Geiselwind",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -4717,6 +4747,164 @@
                                                "publisher":  "Erlebnispark Schloss Thurn",
                                                "status":  "official",
                                                "checked_on":  "2026-07-19"
+                                           }
+                                       ]
+                       },
+                       {
+                           "seed_key":  "vku-spitaele",
+                           "tags":  [
+                                        "museum-kultur",
+                                        "regenfest",
+                                        "ohne-auto"
+                                    ],
+                           "title":  "VKU-Galerie Spitäle",
+                           "summary":  "Zeitgenössische Kunst in einer ehemaligen Kapelle an der Alten Mainbrücke. Kostenlose Regenpause während der Ausstellungen.",
+                           "activity_type":  "Galerie und Kunst",
+                           "locality":  "Würzburg, Zeller Straße 1",
+                           "distance_from_wuerzburg_km":  2.0,
+                           "cost_status":  "free",
+                           "cost_per_person_cents":  0,
+                           "additional_costs":  "Ausstellungen frei. Für Abend- und Sonderveranstaltungen gelten eigene Preise.",
+                           "cost_valid_until":  null,
+                           "sunday_status":  "seasonal",
+                           "sunday_text":  "Während der Ausstellungen sonntags 11–18 Uhr. Zwischen den Ausstellungen können Pausen liegen.",
+                           "environment":  "indoor",
+                           "duration_min":  30,
+                           "duration_max":  60,
+                           "booking_required":  null,
+                           "step_free":  null,
+                           "accessibility_text":  "Stufenfreien Zugang und Toiletten vorab mit der Galerie klären.",
+                           "preparation_text":  "Zu Fuß über die Alte Mainbrücke zur Zeller Straße. Bei Gruppen vorher Platz und Ausstellungstermin klären.",
+                           "plan_b":  "Bei Ausstellungswechsel zum Kulturspeicher weitergehen und die BBK-Galerie prüfen.",
+                           "pre_departure_checks":  [
+                                                        "Läuft eine Ausstellung?",
+                                                        "Gruppengröße und Zugang abstimmen",
+                                                        "Rückfahrt prüfen"
+                                                    ],
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2026-12-18",
+                           "booking_url":  null,
+                           "sources":  [
+                                           {
+                                               "url":  "https://www.vku-kunst.de/",
+                                               "publisher":  "VKU · Ausstellungskalender",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
+                                           },
+                                           {
+                                               "url":  "https://www.wuerzburg.de/visitors/museums/overview/408356.VKU-Galerie-Spitaele.html",
+                                               "publisher":  "Stadt Würzburg · Zeiten und Eintritt",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
+                                           }
+                                       ]
+                       },
+                       {
+                           "seed_key":  "bbk-galerie-wuerzburg",
+                           "tags":  [
+                                        "museum-kultur",
+                                        "regenfest",
+                                        "ohne-auto"
+                                    ],
+                           "title":  "BBK-Galerie im Kulturspeicher",
+                           "summary":  "Kostenlose Wechselausstellungen im Kulturspeicher. Eine kurze Kunstrunde mit eigenem Programm neben dem Museum.",
+                           "activity_type":  "Galerie und Kunst",
+                           "locality":  "Würzburg, Oskar-Laredo-Platz 1",
+                           "distance_from_wuerzburg_km":  1.5,
+                           "cost_status":  "free",
+                           "cost_per_person_cents":  0,
+                           "additional_costs":  "Eintritt in die BBK-Galerie frei. Der Besuch des Museums kostet separat.",
+                           "cost_valid_until":  null,
+                           "sunday_status":  "seasonal",
+                           "sunday_text":  "Während der Ausstellungen sonntags 11–18 Uhr. Ausstellungspausen im BBK-Kalender prüfen.",
+                           "environment":  "indoor",
+                           "duration_min":  30,
+                           "duration_max":  60,
+                           "booking_required":  null,
+                           "step_free":  null,
+                           "accessibility_text":  "Eingang über das Museum mit Rampe und Aufzügen. Den Weg innerhalb der Galerie vorab klären.",
+                           "preparation_text":  "Ab Hauptbahnhof etwa 15 Minuten zu Fuß oder mit Bus 13 zum Kulturspeicher. Fahrplan und Platz für Gruppen prüfen.",
+                           "plan_b":  "Im selben Haus die Öffnung und den Eintritt für das Museum prüfen.",
+                           "pre_departure_checks":  [
+                                                        "Läuft eine Ausstellung?",
+                                                        "Gruppengröße und Zugang abstimmen",
+                                                        "Rückfahrt prüfen"
+                                                    ],
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2026-12-18",
+                           "booking_url":  null,
+                           "sources":  [
+                                           {
+                                               "url":  "https://bbk-unterfranken.de/kontakt.html",
+                                               "publisher":  "BBK Unterfranken · Öffnung und Eintritt",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
+                                           },
+                                           {
+                                               "url":  "https://www.bbk-unterfranken.de/ausstellungen_bbk.html",
+                                               "publisher":  "BBK Unterfranken · Programm",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
+                                           },
+                                           {
+                                               "url":  "https://www.kulturspeicher.de/leichte-sprache/barrierefreiheit-im-museum/index.html",
+                                               "publisher":  "MiK · Barrierefreiheit",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
+                                           },
+                                           {
+                                               "url":  "https://www.kulturspeicher.de/besuch/518378.Anreise.html",
+                                               "publisher":  "MiK · Anfahrt",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
+                                           }
+                                       ]
+                       },
+                       {
+                           "seed_key":  "wildpark-klaushof",
+                           "tags":  [
+                                        "tiere",
+                                        "wald-natur"
+                                    ],
+                           "title":  "Wildpark Klaushof",
+                           "summary":  "Heimische Wildtiere, Spielplätze und Lehrpfade im Wald bei Bad Kissingen. Für Familien und Gruppen mit Zeit für eine längere Anfahrt.",
+                           "activity_type":  "Wildpark und Naturpfade",
+                           "locality":  "Bad Kissingen, Klaushof",
+                           "distance_from_wuerzburg_km":  65.0,
+                           "cost_status":  "known",
+                           "cost_per_person_cents":  500,
+                           "additional_costs":  "Erwachsene 5 €, Schülerinnen und Schüler 2 €, unter 6 Jahren frei. Familientageskarte 10 € für bis zu zwei Erziehungsberechtigte oder Großeltern mit mindestens einem minderjährigen Kind.",
+                           "cost_valid_until":  "2027-01-12",
+                           "sunday_status":  "confirmed",
+                           "sunday_text":  "Täglich von November bis März 10–17 Uhr, April bis Oktober 10–18 Uhr.",
+                           "environment":  "outdoor",
+                           "duration_min":  120,
+                           "duration_max":  210,
+                           "booking_required":  null,
+                           "step_free":  null,
+                           "accessibility_text":  "Befahrbarkeit der Waldwege und barrierefreie Toiletten vorab mit dem Wildpark klären.",
+                           "preparation_text":  "Für die Waldwege feste Schuhe vorsehen. Vor der Abfahrt Wetter und aktuelle Parkmeldungen prüfen.",
+                           "plan_b":  "Bei Unwetter vor der Anreise auf einen Museumsbesuch in Würzburg umplanen.",
+                           "pre_departure_checks":  [
+                                                        "Parkmeldungen und Wetter prüfen",
+                                                        "Passenden Tarif klären",
+                                                        "Zeit für Hin- und Rückfahrt einplanen"
+                                                    ],
+                           "source_checked_on":  "2026-12-13",
+                           "next_review_on":  "2027-01-12",
+                           "booking_url":  null,
+                           "sources":  [
+                                           {
+                                               "url":  "https://www.badkissingen.de/kultur/wildpark/48929.Ganzjaehrig-geoeffnet---alle-Infos-zu-Zeiten-und-Preisen-auf-einen-Blick.html",
+                                               "publisher":  "Stadt Bad Kissingen · Eintritt und Zeiten",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
+                                           },
+                                           {
+                                               "url":  "https://www.badkissingen.de/kultur/wildpark",
+                                               "publisher":  "Stadt Bad Kissingen · Wildpark",
+                                               "status":  "official",
+                                               "checked_on":  "2026-12-13"
                                            }
                                        ]
                        },
@@ -5218,9 +5406,26 @@
 }; window.EMBEDDED_EVENTS = {
   "schema_version": 1,
   "note": "Kuratierte, zeitlich begrenzte Hinweise (Sonderöffnungen, Feste, Sonderausstellungen). Jeder Eintrag braucht valid_until (ISO-Datum) – abgelaufene Einträge blendet die Website automatisch aus. Felder: title, locality, date_text, valid_until, url, note. Beispiel siehe README.",
-  "events": []
+  "events": [
+    {
+      "title": "BBK-Werkschau und „Zeichnen zur Zeit“",
+      "locality": "Würzburg, Kulturspeicher",
+      "date_text": "Letzter Sonntag am 20.12.2026, 11–18 Uhr",
+      "valid_until": "2026-12-20",
+      "url": "https://www.bbk-unterfranken.de/ausstellungen_bbk.html",
+      "note": "Die BBK-Galerie ist über den Museumseingang erreichbar. Eintritt in die Galerie frei."
+    },
+    {
+      "title": "Winterausstellung „Boxes“",
+      "locality": "Würzburg, Spitäle",
+      "date_text": "Bis 27.12.2026, sonntags 11–18 Uhr",
+      "valid_until": "2026-12-27",
+      "url": "https://www.vku-kunst.de/",
+      "note": "Am 24. und 25.12. geschlossen. Die Ausstellung ist kostenlos. Für das Abendprogramm gelten eigene Preise."
+    }
+  ]
 }
-; window.EMBEDDED_BUILD = "2026-12-13";</script>
+; window.EMBEDDED_BUILD = "2026-12-23";</script>
 
 <header class="site">
   <div class="wrap">
@@ -5273,7 +5478,7 @@ document.getElementById('theme').addEventListener('click', () => {
   r.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
 });
 
-const esc = s => (s==null?"":String(s)).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]));
+const esc = s => (s==null?"":String(s)).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
 const ENV = {indoor:"Drinnen",outdoor:"Draußen",mixed:"Drinnen oder draußen"};
 
 function card(a){
@@ -5287,7 +5492,7 @@ function card(a){
     <p class="sum">${esc(a.summary)}</p>
     <div class="tags">
       <span class="tag">${ENV[a.environment] || esc(a.environment)}</span>
-      <span class="tag">${a.duration_min}–${a.duration_max} Min.</span>
+      <span class="tag">${esc(a.duration_min)}–${esc(a.duration_max)} Min.</span>
       <span class="tag">Ortsunabhängig</span>
     </div>
     <div class="blk"><b>Vorbereitung</b>${esc(a.preparation_text)}</div>

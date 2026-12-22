@@ -15,6 +15,7 @@ button:hover,a:hover{filter:brightness(.91);text-decoration:underline}a{color:va
 #hero{background:linear-gradient(90deg,#0b2419f2,#0e211aa8 42%,#0717090d),url(bilder/forest.webp) center 52%/cover;color:#fffef3;padding:clamp(24px,4vw,52px) clamp(18px,4vw,50px) 68px;border-radius:20px;margin-top:18px}
 .kicker{text-transform:uppercase;letter-spacing:.13em;font-weight:750;font-size:.81rem;color:#ffe197}
 h1{font-size:clamp(2.1rem,6vw,4.7rem);margin-top:12px}#hero p{margin:10px 0 20px}.gold{background:#ffde87;color:#153726;border:none;padding-inline:21px}
+.stale{margin-top:18px;padding:12px 16px;background:var(--paper);border:1px solid var(--warn);border-left-width:6px;border-radius:12px;overflow-wrap:anywhere}.stale b{color:var(--warn)}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:20px 0;padding:20px;box-shadow:0 6px 24px #172a1910}
 #hero:not([hidden])+.panel{margin:-36px 2.4% 18px;position:relative}
 .planner{display:grid;grid-template-columns:1.45fr 1fr 1.15fr 1.15fr auto;align-items:end;gap:15px}

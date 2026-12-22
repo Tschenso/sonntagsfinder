@@ -42,7 +42,7 @@ function Test-Url([string]$u) {
       $resp = $_.Exception.Response
       if ($null -ne $resp -and $null -ne $resp.StatusCode) {
         $code = [int]$resp.StatusCode
-        if ($method -eq "Head" -and ($code -eq 403 -or $code -eq 405 -or $code -eq 501)) { continue }
+        if ($method -eq "Head" -and ($code -eq 403 -or $code -eq 404 -or $code -eq 405 -or $code -eq 501)) { continue }
         return @{ ok = $false; code = $code; note = $method }
       }
       if ($method -eq "Get") { return @{ ok = $false; code = 0; note = $_.Exception.Message.Split("`n")[0] } }
