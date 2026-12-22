@@ -25,11 +25,15 @@ den Würzburger Hauptbahnhof als Start und den Zielnamen mit Ort an Google Maps.
 | `sonntagsfinder-vorlagen-offline.html` | Offline-Ausgabe der Vorlagenseite |
 | `make-offline.ps1` | erzeugt beide Offline-Dateien mit Katalog, Layout und Bildern |
 | `check-catalog.mjs` | lokale Plausibilitätsprüfung und Wartungsliste ohne Netzwerkzugriff |
+| `check-seite.mjs` | Tests für Ampel, Gruppenrechnung, Datenstand-Hinweis, geteilte Links und Offline-Stand |
+| `check-links.ps1` | Redaktionswerkzeug: prüft alle Quell-/Booking-URLs und listet fällige Reviews |
+| `KANDIDATEN.md` | redaktioneller Arbeitsvorrat auf dem Weg zu ~100 Einträgen (unverifiziert) |
+| `README.md` | dieses Dokument |
 
 ### Pflege und Tests
 
 Nach Änderungen `powershell -ExecutionPolicy Bypass -File .\make-offline.ps1`
-und anschließend `node check-catalog.mjs` ausführen. Die Prüfung kontrolliert
+und anschließend `node check-catalog.mjs` und `node --test check-seite.mjs` ausführen. Die Prüfung kontrolliert
 unter anderem Schlüssel, Kosten, Mindestdauer, Quellen und die beiden
 Offline-Datenstände. Fällige Prüftermine sind Hinweise. Erst nach Sichtung
 der Betreiberangaben Datum oder Inhalt redaktionell ändern.
@@ -38,7 +42,8 @@ Für den Browsertest die Dateien von einem statischen Webserver laden. Suche,
 Regen und Anreise ohne Auto gemeinsam testen. Beim Wechsel zur Liste und
 zurück müssen die Filter erhalten bleiben. Die Budgetampel darf auch Ziele
 außerhalb des Budgets zeigen. „Im Budget und Umkreis“ blendet sie und Ziele
-mit unbekannten Preisen aus. Die Rechnung verwendet reguläre Einzelpreise.
+mit unbekannten Preisen aus. Die Rechnung verwendet reguläre
+Einzelpreise und ab der hinterlegten Mindestgröße den Gruppentarif.
 Rabatte, Anfahrt und Extras vorher beim Anbieter klären.
 
 ### Symbolbilder
@@ -51,9 +56,6 @@ sind [Wald](https://images.unsplash.com/photo-1441974231531-c6227db76b6e),
 [Tiere](https://images.unsplash.com/photo-1484406566174-9da000fda645),
 [Kunst](https://images.unsplash.com/photo-1561214115-f2f134cc4912) und
 [Landschaft](https://images.unsplash.com/photo-1469474968028-56623f02e42e).
-| `check-links.ps1` | Redaktionswerkzeug: prüft alle Quell-/Booking-URLs und listet fällige Reviews |
-| `KANDIDATEN.md` | redaktioneller Arbeitsvorrat auf dem Weg zu ~100 Einträgen (unverifiziert) |
-| `README.md` | dieses Dokument |
 
 Eine inhaltliche Änderung ist immer eine Änderung an `catalog.json` oder `events.json`.
 `index.html` muss dafür nicht angefasst werden.
@@ -118,7 +120,7 @@ läuft für sich; der Wechsel zwischen beiden klappt nur, wenn sie im selben Ord
 - **Aktualisieren:** Nach jeder Änderung an `catalog.json`/`events.json` neu erzeugen:
 
 ```powershell
-cd Sonntagsfinder-Public
+cd <Projektordner>
 powershell -ExecutionPolicy Bypass -File .\make-offline.ps1
 ```
 
@@ -128,7 +130,7 @@ powershell -ExecutionPolicy Bypass -File .\make-offline.ps1
 Zum lokalen Testen der Server-Variante einen Mini-Server starten:
 
 ```powershell
-cd Sonntagsfinder-Public
+cd <Projektordner>
 python -m http.server 8080
 # dann http://localhost:8080 öffnen
 ```
@@ -196,7 +198,7 @@ Immer in dieser Reihenfolge – ein Durchlauf pro Monat hält den Katalog aktuel
 
 1. **Repo öffnen und Links prüfen.** Im Projektordner starten:
    ```powershell
-   cd <Pfad>\Sonntagsfinder-Public
+   cd <Projektordner>
    powershell -ExecutionPolicy Bypass -File .\check-links.ps1
    ```
    Der Report listet (a) nicht erreichbare URLs und (b) alle Einträge, deren
@@ -233,6 +235,10 @@ Immer in dieser Reihenfolge – ein Durchlauf pro Monat hält den Katalog aktuel
 
 Ist `next_review_on` überschritten, zeigt die Karte automatisch „⚠ Prüfung
 überfällig“ – veraltete Einträge werden sichtbar, nicht versteckt.
+
+Liegt der Pflegelauf (`catalog_version`) mehr als 30 Tage zurück oder sind mehr als
+20 % der Ziele fällig, steht zusätzlich ein Hinweis über dem Planer (`staleAfterDays`
+und `staleShare` in `CONFIG`, `index.html`). Er verschwindet mit der Pflege von selbst.
 
 ## Herkunft & Attribution
 
