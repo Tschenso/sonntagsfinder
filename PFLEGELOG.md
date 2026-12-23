@@ -13,6 +13,10 @@ abgearbeiteten Reviews bzw. Befunde.
 - Neue Felder für „Heute“ und „Am Wochenende“: `open_days` (1 = Montag bis 7 = Sonntag), `open_days_until`, `closed_dates`, `open_dates` und `weekday_cost_per_person_cents`. Fehlt eine Angabe, gilt die Öffnung als unklar und nie als offen.
 - Winterpausen stehen jetzt einheitlich auf „geschlossen“. Nach dem hinterlegten Ende gilt das Ziel als unklar, bis die Angabe erneuert ist.
 - Am Sonntag, 27.12.2026, haben fünf sonst sonntags offene Ziele zu: Mineralogisches Museum, Martin von Wagner Museum, Museum Shalom Europa, Deutsches Fastnachtmuseum, Steigerwald-Zentrum Handthal. Das Freilandmuseum Bad Windsheim öffnet trotz Winterpause am 27.12. und 06.01.
+- 87 Ziele zeigen jetzt ein echtes Foto von Wikimedia Commons (CC0, Public Domain, CC BY, CC BY-SA) mit Urheber, Lizenz und Quelle. 13 behalten das Symbolbild. Sechs Fotos zeigen die Umgebung statt des Ziels selbst (Gramschatzer Wald, Guttenberger Forst, Sommerhausen, Gadheim, Mainwiesen, Schloss Thurn).
+- Alle 100 Ziele haben eine Kartenposition, vier davon nur ungefähr (Ringpark, GeDANKEnWeg, Gadheim, Steinbachtal).
+- 15 Entfernungen berichtigt, nachgemessen als Straßenkilometer ab Hauptbahnhof (OSRM, OpenStreetMap-Daten). Größte Abweichungen: PLAYMOBIL-FunPark 113 statt 90 km, Bad Windsheim 65 statt 45 km, Ellertshäuser See 63 statt 45 km. Beim Käppele bleibt der kürzere Fußweg mit 3 km stehen.
+- Der Botanische Garten ist nach den Bauarbeiten wieder offen, auf der Universitätsseite bestätigt.
 - Widersprüche der Betreiber stehen offen im Text: Beim Walderlebniszentrum Gramschatz ist die Sonntagsöffnung unsicher, beim Käppele sind Kirche und Gnadenkapelle seit September für etwa zweieinhalb Jahre geschlossen.
 
 ## 23.12.2026 · Katalog 2026-12-23.1
