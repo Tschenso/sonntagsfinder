@@ -1,0 +1,17 @@
+{
+  "name": "Main mal raus! Ausflüge rund um Würzburg",
+  "short_name": "Main mal raus!",
+  "description": "Kostengünstige Sonntags- und Gruppenausflüge im Umkreis von Würzburg.",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "minimal-ui",
+  "background_color": "#f8f6ed",
+  "theme_color": "#fffef9",
+  "icons": [
+    {"src": "bilder/symbol-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "bilder/symbol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "bilder/symbol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

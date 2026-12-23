@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {isDeepStrictEqual} from 'node:util';
+import {feldFehler} from './check-felder.mjs';
 const read = file => readFileSync(new URL(file,import.meta.url),'utf8');
 const catalog = JSON.parse(read('catalog.json'));
 const events = JSON.parse(read('events.json'));
@@ -28,6 +29,7 @@ for (const a of catalog.activities) {
       !Number.isInteger(a.group_per_person_cents)||a.group_per_person_cents<0||a.group_per_person_cents>price)
       report('Gruppentarif prüfen');
   }
+  feldFehler(a).forEach(report);
   if (!a.next_review_on || a.next_review_on<=today) due.push(a);
 }
 const eventKeys=new Set();

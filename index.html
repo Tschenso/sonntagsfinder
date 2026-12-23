@@ -5,7 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Main mal raus! · Ausflüge rund um Würzburg</title>
 <meta name="description" content="Kuratierte, kostengünstige Sonntags- und Gruppenausflüge im Umkreis von Würzburg – mit Quellen, Prüfdatum und ehrlicher Ampel.">
-
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="bilder/symbol.svg" type="image/svg+xml">
+<!-- nur online: Startbildschirm und Vorschau beim Verschicken; make-offline.ps1 lässt den Block weg -->
+<link rel="apple-touch-icon" href="bilder/symbol-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Main mal raus!">
+<meta property="og:title" content="Main mal raus! · Ausflüge rund um Würzburg">
+<meta property="og:description" content="Kuratierte, kostengünstige Sonntags- und Gruppenausflüge im Umkreis von Würzburg – mit Quellen, Prüfdatum und ehrlicher Ampel.">
+<meta property="og:url" content="https://tschenso.github.io/sonntagsfinder/">
+<meta property="og:image" content="https://tschenso.github.io/sonntagsfinder/bilder/vorschau.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Schriftzug „Main mal raus! Ausflüge rund um Würzburg“ vor einem Waldbild">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /nur online -->
 <link rel="stylesheet" href="planer.css">
 </head>
 <body>
@@ -24,7 +41,8 @@
   </div>
 <div id="layout" hidden>
 <div class="stale" id="staleNote" role="note" hidden></div>
-<section id="hero" hidden><div class="kicker">Sonntagsidee · Gramschatzer Wald</div><h1>Ab in den Wald.</h1><p id="lead"></p><button class="gold" data-show="gramschatzer-pfade">Sinneswandeln entdecken</button></section>
+<div class="stale" id="linkNote" role="status" hidden></div>
+<section id="hero" hidden><img id="heroImg" alt=""><div class="kicker" id="heroKicker"></div><h1 id="heroLine">Main mal raus!</h1><p id="lead"></p><button class="gold" id="heroGo" data-show="">Ausflug ansehen</button><p class="credit" id="heroCredit"></p></section>
 <div class="panel">
 <div class="planner">
 <div><h2>Euer Ausflug</h2><small>Ab Würzburg · Eintritt ohne Anfahrt</small></div>
@@ -34,6 +52,7 @@
 <button id="filterToggle" aria-expanded="false" aria-controls="filters" class="primary">Filter</button>
 </div>
 <div class="quick">
+<button id="today" aria-pressed="false">Heute</button><button id="weekend" aria-pressed="false">Am Wochenende</button>
 <button class="preset" data-p="kostenlos">Kostenlos</button>
 <button id="rain" aria-pressed="false">Bei Regen</button><button id="bus" aria-pressed="false">Ohne Auto</button>
 <label class="chk"><input type="checkbox" id="fit"> Im Budget und Umkreis</label>
@@ -114,13 +133,14 @@
       <div class="explain">
         <h2>So lesen Sie die Ampel</h2>
         <div class="legend">
-          <div class="row"><span class="d ok"></span><span><b>Passt</b> – amtliche Quelle, Sonntagsöffnung bestätigt, innerhalb Ihres Budgets und Ihrer Wegstrecke.</span></div>
+          <div class="row"><span class="d ok"></span><span><b>Passt</b> – amtliche Quelle, Sonntagsöffnung bestätigt, am nächsten Sonntag kein Schließtag bekannt, innerhalb Ihres Budgets und Ihrer Wegstrecke.</span></div>
           <div class="row"><span class="d check"></span><span><b>Vorher prüfen</b> – grundsätzlich geeignet, aber mindestens eine Angabe ist unsicher, saisonal, nur abgeleitet, überfällig oder nicht amtlich belegt. Die Karte nennt den Grund.</span></div>
           <div class="row"><span class="d no"></span><span><b>Passt nicht</b> – liegt über Ihrem Budget, außerhalb Ihrer Wegstrecke oder ist geschlossen. Bei Budget und Wegstrecke: Filter ändern, und der Eintrag kommt zurück.</span></div>
         </div>
+        <p class="fine">Mit „Heute“ oder „Am Wochenende“ zählt statt des Sonntags die Öffnung an diesen Tagen. Ziele ohne belegte Angabe stehen getrennt am Ende.</p>
         <p class="fine">Die Ampel rechnet nur mit Ihren Einstellungen im Filterbereich – sie ersetzt nie den Blick in die verlinkte Originalquelle kurz vor der Abfahrt.</p>
       </div></details></nav>
-<section id="results">
+<section id="results" tabindex="-1">
       <div class="results-head">
         <h2><span aria-live="polite" id="count">–</span> <span id="noun">Ergebnisse</span></h2>
         <div class="tally">
@@ -129,6 +149,7 @@
           <span class="t no"><span id="nNo">0</span>&nbsp;Passt nicht</span>
         </div>
       </div>
+      <p id="dayNote" role="status" hidden></p>
       <div class="sortbar">
         <label for="sort">Sortieren:</label>
         <select id="sort">
@@ -138,16 +159,31 @@
           <option value="short">Kürzeste zuerst</option>
           <option value="az">A–Z</option>
         </select>
-<button id="cards" aria-pressed="true">Kacheln</button><button id="list" aria-pressed="false">Liste</button></div>
+<button id="cards" aria-pressed="true">Kacheln</button><button id="list" aria-pressed="false">Liste</button><button id="map" aria-pressed="false">Karte</button></div>
+<section id="mapBox" aria-label="Karte der gefilterten Ziele" hidden>
+  <div id="mapAsk" class="mapask">
+    <h3>Ziele auf der Karte</h3>
+    <p id="mapAskText">Die Kartenbilder kommen von OpenStreetMap. Mit „Karte laden“ wird eure IP-Adresse an die Server der OpenStreetMap Foundation übertragen. Vorher ruft diese Seite dort nichts ab.</p>
+    <button id="mapLoad" class="primary">Karte laden</button>
+    <p class="fine" id="mapAskFine">Gilt, bis ihr die Seite neu ladet. <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener noreferrer" target="_blank">Datenschutz bei OpenStreetMap ↗</a></p>
+  </div>
+  <div id="mapArea" hidden>
+    <div class="maplegend"><span><i class="mp mp-ok" aria-hidden="true">✓</i> Passt</span><span><i class="mp mp-check" aria-hidden="true">!</i> Vorher prüfen</span><span><i class="mp mp-no" aria-hidden="true">×</i> Passt nicht</span><span><i class="mp mp-rough" aria-hidden="true"></i> Lage ungefähr</span><span><i class="mp mp-group" aria-hidden="true">3</i> Mehrere Ziele</span><button id="mapAll" class="bare">Alle zeigen</button></div>
+    <div id="mapCanvas" role="region" aria-label="Karte. Mit Tab von Punkt zu Punkt, Eingabetaste öffnet, Plus und Minus ändern den Ausschnitt."></div>
+    <p id="mapStatus" class="fine" role="status"></p>
+  </div>
+  <p id="mapInfo" class="fine"></p>
+  <details id="mapMissing" hidden><summary></summary><ul></ul></details>
+</section>
 <div id="grid" class="grid"></div>
 <p id="empty" hidden>Keine passenden Ziele. <button id="clear">Alle Ziele zeigen</button></p>
 <button id="more" class="primary" hidden></button>
 </section></div></main>
-<dialog id="detail" aria-labelledby="detailTitle"><form method="dialog"><button autofocus>Zurück zur Auswahl</button></form><div id="inside"></div></dialog>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="dialogbar"><form method="dialog"><button autofocus>Zurück zur Auswahl</button></form><button id="share">Teilen</button><p id="shareNote" role="status"></p></div><div id="inside"></div></dialog>
 <footer class="site">
   <div class="wrap inner">
-    <h2>Über Main mal raus!</h2><p><b id="cntS"></b> Quellen · Stand <b id="cntV"></b> · Fotos sind Symbolbilder von Unsplash.</p>
-    <p>Main mal raus! ist eine offene, redaktionell gepflegte Sammlung. Er entscheidet <b>nicht</b>, ob ein Ausflug für eine bestimmte Person oder Gruppe pädagogisch, gesundheitlich oder aufsichtlich geeignet ist – das bleibt eure Verantwortung. Es werden keine Konten, keine Standort- und keine Personendaten erhoben.</p>
+    <h2>Über Main mal raus!</h2><p><b id="cntS"></b> Quellen · Stand <b id="cntV"></b> · <span id="photoLine">Fotos sind Symbolbilder von Unsplash.</span></p>
+    <p>Main mal raus! ist eine offene, redaktionell gepflegte Sammlung. Sie entscheidet <b>nicht</b>, ob ein Ausflug für eine bestimmte Person oder Gruppe pädagogisch, gesundheitlich oder aufsichtlich geeignet ist – das bleibt eure Verantwortung. Es werden keine Konten, keine Standort- und keine Personendaten erhoben. Alles auf dieser Seite kommt von derselben Adresse. Einzige Ausnahme ist die Karte: Erst mit „Karte laden“ kommen Kartenbilder von OpenStreetMap, dabei wird eure IP-Adresse dorthin übertragen.</p>
     <p class="disclaimer"><b>Immer vor der Abfahrt prüfen:</b> Öffnung, Preis, Zugang und Rückfahrt können sich kurzfristig ändern. Die verlinkte Quelle und das Prüfdatum sind maßgeblich – die Ampel ist nur eine schnelle Vorabhilfe.</p>
     <p>Kartendaten &amp; Entfernungen basieren u. a. auf © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende (ODbL)</a>. Fehlt etwas oder ist eine Angabe veraltet? <a id="contactLink" href="#">Info melden</a>.</p>
     <p>Kein Ausflug geplant? Die <a href="vorlagen.html">Aktivitätsvorlagen ohne festes Ziel</a> funktionieren im Gemeinschaftsraum oder im Park nebenan.</p>
@@ -159,8 +195,10 @@
    Einmalig anpassen, dann committen:
    - repoIssues: leerer String = Meldeweg per E-Mail; sobald das GitHub-Repo
      öffentlich ist, hier "https://github.com/<name>/<repo>/issues" eintragen.
-   - contactEmail: Adresse für den "Info melden"-Weg.                       */
+   - contactEmail: Adresse für den "Info melden"-Weg.
+   - siteUrl: öffentliche Adresse; geteilte Links aus der Offline-Ausgabe zeigen dorthin. */
 const CONFIG = {
+  siteUrl: "https://tschenso.github.io/sonntagsfinder/",
   repoIssues: "https://github.com/Tschenso/sonntagsfinder/issues",
   contactEmail: "",
   staleAfterDays: 30,  // so viele Tage nach dem letzten Pflegelauf erscheint oben ein Hinweis
@@ -170,14 +208,17 @@ const CONFIG = {
 
 /* ---------- Theme ---------- */
 document.getElementById('theme').addEventListener('click', () => {
-  const r = document.documentElement;
-  const cur = r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  r.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+  const r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';  // ohne Auswahl ist die Seite hell
+  r.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.querySelector('meta[name=theme-color]').content = dark ? '#20332a' : '#fffef9';
 });
 
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
-const TODAY = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date());
+const germanDay = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date());
+const TODAY = germanDay();
+/* Auf dem Handy bleibt die Seite oft tagelang offen: Bei neuem Datum neu laden, sonst wäre „Heute“ gestern. */
+document.addEventListener('visibilitychange', () => { if (!document.hidden && germanDay() !== TODAY) location.reload(); });
 const eur = c => (c/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
 const esc = s => (s==null?"":String(s)).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
 const km = d => esc(String(d).replace(".",",")) + " km";
@@ -219,6 +260,93 @@ function reportHref(title){
   return "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent("Hinweis Sonntagsfinder: " + title);
 }
 
+/* ---------- Öffnungstage: „Heute“ und „Am Wochenende“ ----------
+   open_days: 1 = Montag bis 7 = Sonntag, [] = derzeit Pause, null oder fehlend = unklar. Nach
+   open_days_until gilt die Angabe als unklar. Einzelne Tage gehen vor: closed_dates (geschlossen) vor
+   open_dates (trotz Pause oder anderem Wochentag geöffnet) vor open_days. Unklares wird nie als offen gezeigt, sondern
+   eigens gezählt und ans Ende gestellt. */
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const DAYS = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+const WHEN = {heute:"heute", wochenende:"am Wochenende"};
+const weekday = iso => new Date(iso + "T12:00:00Z").getUTCDay() || 7;
+const plusDays = (iso, n) => new Date(Date.parse(iso + "T12:00:00Z") + n*86400000).toISOString().slice(0,10);
+const dmy = iso => iso.slice(8,10) + "." + iso.slice(5,7) + "." + iso.slice(0,4);
+function openingDays(a){
+  const dates = list => Array.isArray(list) ? list.filter(d => ISO.test(d)).sort() : [];
+  const valid = Array.isArray(a.open_days) && a.open_days.every(d => Number.isInteger(d) && d >= 1 && d <= 7)
+    && (a.open_days_until == null || ISO.test(a.open_days_until));
+  return {
+    days: valid ? [...new Set(a.open_days)].sort() : null,
+    until: valid ? a.open_days_until || null : null,
+    shut: dates(a.closed_dates), extra: dates(a.open_dates)
+  };
+}
+function openOn(it, iso){
+  if (it.shut.includes(iso)) return "closed";
+  if (it.extra.includes(iso)) return "open";
+  if (it.sun === "closed" && weekday(iso) === 7) return "closed";
+  if (!it.days || (it.until && iso > it.until)) return "unknown";
+  return it.days.includes(weekday(iso)) ? "open" : "closed";
+}
+function openIn(it, dates){
+  const states = dates.map(d => openOn(it, d));
+  return states.includes("open") ? "open" : states.includes("unknown") ? "unknown" : "closed";
+}
+const paused = it => it.days?.length === 0 && (!it.until || TODAY <= it.until);
+/* Ohne gewählten Tag gilt die Ampel dem nächsten Sonntag. Ausnahmen für genau diesen Tag gehen vor. */
+const SUNDAY = plusDays(TODAY, 7 - weekday(TODAY));
+function sundayException(it){
+  if (it.shut.includes(SUNDAY)) return paused(it) || it.sun === "closed" ? "" : "Am Sonntag, " + dmy(SUNDAY) + ", geschlossen";
+  if (it.extra.includes(SUNDAY) && (it.sun !== "confirmed" || it.days && !it.days.includes(7))) return "Am Sonntag, " + dmy(SUNDAY) + ", laut Angabe offen";
+  return "";
+}
+/* Wochenende = der kommende Samstag und Sonntag, am Wochenende selbst die verbleibenden Tage. */
+function pickDates(when){
+  if (when === "heute") return [TODAY];
+  if (when !== "wochenende") return null;
+  const w = weekday(TODAY);
+  return w === 7 ? [TODAY] : [plusDays(TODAY, 6 - w), plusDays(TODAY, 7 - w)];
+}
+function dayText(it, f){
+  const word = {open:"offen", closed:"geschlossen", unknown:"Öffnung unklar"};
+  const names = f.dates.map(d => f.when === "heute" ? "Heute" : DAYS[weekday(d) - 1]), states = f.dates.map(d => openOn(it, d));
+  return states.every(s => s === states[0]) ? names.join(" und ") + ": " + word[states[0]] : names.map((n,i) => n + ": " + word[states[i]]).join(", ");
+}
+function daysText(it){
+  const rest = it.shut.filter(d => d >= TODAY), extra = it.extra.filter(d => d >= TODAY && !it.shut.includes(d)), parts = [];
+  if (it.days && it.until && it.until < TODAY) parts.push("Letzte Angabe galt bis " + dmy(it.until) + " – aktuelle Tage bei der Quelle prüfen.");
+  else if (it.days){
+    const runs = [];
+    for (const d of it.days) if (runs.length && runs.at(-1).at(-1) === d - 1) runs.at(-1).push(d); else runs.push([d]);
+    parts.push((!it.days.length ? "Derzeit Pause" : it.days.length === 7 ? "Täglich" :
+      runs.map(r => r.length > 2 ? DAYS[r[0]-1] + " bis " + DAYS[r.at(-1)-1] : r.map(d => DAYS[d-1]).join(", ")).join(", ")) +
+      (it.until ? " (Angabe gilt bis " + dmy(it.until) + ")" : "") + ".");
+  }
+  if (extra.length) parts.push("Zusätzlich geöffnet am " + extra.map(dmy).join(", ") + ".");
+  if (rest.length) parts.push("Geschlossen am " + rest.map(dmy).join(", ") + ".");
+  return parts.join(" ");
+}
+
+/* Gilt der Katalogpreis nur sonntags, steht der andere in weekday_cost_per_person_cents. Er zählt, wenn von den
+   gewählten Tagen kein Sonntag offen ist. Der Gruppentarif gehört zum Katalogpreis und entfällt dann, damit
+   nie zu günstig gerechnet wird. Beide Preise werden benannt. */
+function forDay(it, f){
+  if (it.wcpp == null) return it;
+  const open = (f.dates || []).filter(d => openOn(it, d) === "open"), days = open.length ? open : f.dates || [];
+  if (!days.length || days.some(d => weekday(d) === 7)) return {...it, priceNote:"Sonntagspreis"};
+  return {...it, priceNote:"Werktagspreis", cost:it.wcpp ? "known" : "free", cpp:it.wcpp, groupMin:null, groupCpp:null};
+}
+
+/* Echte Fotos nur mit vollständigem Nachweis. In der Offline-Ausgabe sind sie nicht enthalten, dort bleibt das Symbolbild. */
+function photoOf(p){
+  if (window.EMBEDDED_CATALOG || !p || !/^(bilder\/orte\/)?[\w-][\w.-]*\.(webp|jpe?g|png)$/i.test(p.file) || !p.author || !p.license) return null;
+  return {src:p.file.includes("/") ? p.file : "bilder/orte/" + p.file, alt:p.alt || "", author:p.author, license:p.license, licenseUrl:p.license_url, sourceUrl:p.source_url};
+}
+function positionOf(a){
+  const ok = Number.isFinite(a.lat) && Number.isFinite(a.lon) && Math.abs(a.lat) <= 85 && Math.abs(a.lon) <= 180;
+  return ok ? {lat:a.lat, lon:a.lon, exact:a.coords_exact === true} : null;
+}
+
 /* ---------- Data mapping ---------- */
 let DATA = [];
 function mapEntry(a){
@@ -232,7 +360,9 @@ function mapEntry(a){
     book:a.booking_required, step:a.step_free, acc:a.accessibility_text || "",
     prep:a.preparation_text, planB:a.plan_b, chk:Array.isArray(a.pre_departure_checks) ? a.pre_departure_checks : [],
     cOn:a.source_checked_on, nR:a.next_review_on, bookingUrl:a.booking_url || null, tags:Array.isArray(a.tags) ? a.tags : [],
-    url:s0.url || "", pub:s0.publisher || "", src:s0.status || "derived"
+    url:s0.url || "", pub:s0.publisher || "", src:s0.status || "derived",
+    wcpp:Number.isInteger(a.weekday_cost_per_person_cents) && a.weekday_cost_per_person_cents >= 0 ? a.weekday_cost_per_person_cents : null,
+    ...openingDays(a), photo:photoOf(a.photo), pos:positionOf(a)
   };
 }
 
@@ -261,7 +391,7 @@ function evaluate(it, f){
     const perOk = unitCost(it,f.gs) <= f.bp*100;
     const groupProj = unitCost(it,f.gs) * f.gs;
     const groupOk = groupProj <= f.bg*100;
-    if (!perOk || !groupOk){ budget = "no"; reasons.push(`Kosten über Budget: ${eur(unitCost(it,f.gs))} p.P., hochgerechnet ${eur(groupProj)} für ${f.gs} Pers.`); }
+    if (!perOk || !groupOk){ budget = "no"; reasons.push(`Kosten über Budget${it.priceNote ? " (" + it.priceNote + ")" : ""}: ${eur(unitCost(it,f.gs))} p.P., hochgerechnet ${eur(groupProj)} für ${f.gs} Pers.`); }
     if (it.valid && it.valid < TODAY){ quality = worst(quality,"check"); reasons.push("Preisauskunft ist überfällig – vor Ort bestätigen"); }
   } else {
     budget = "check"; reasons.push("Kosten nicht abschließend belegt – vor Ort prüfen");
@@ -274,13 +404,24 @@ function evaluate(it, f){
   if (it.nR && it.nR <= TODAY){ quality = worst(quality,"check"); reasons.push("Redaktionelles Prüfdatum überschritten – Angaben zuerst neu bestätigen"); }
   if (winterRisk(it)){ quality = worst(quality,"check"); reasons.push("Winter (Dezember bis März): Eis, Schnee oder Sperrungen möglich – Wegzustand kurz vorher prüfen"); }
   /* "Passt" nur bei ausdrücklich bestätigtem Sonntag; fehlende oder unbekannte Werte nie grün. */
-  if (it.sun === "closed"){ quality = "no"; reasons.push("Sonntags oder derzeit geschlossen – siehe Angabe zum Sonntag"); }
+  if (f.dates){  // gewählter Tag: Dann zählt die Öffnung an diesem Tag, nicht der Sonntag
+    const open = openIn(it, f.dates);
+    if (open === "closed"){ quality = "no"; reasons.push("Laut hinterlegter Angabe " + WHEN[f.when] + " geschlossen"); }
+    else if (open === "unknown"){ quality = worst(quality,"check"); reasons.push("Öffnung " + WHEN[f.when] + " nicht belegt – vorher bei der Quelle prüfen"); }
+  }
+  else if (sundayException(it)){
+    if (it.shut.includes(SUNDAY)) quality = "no";
+    reasons.push(sundayException(it) + (quality === "no" ? "" : " – andere Sonntage siehe Öffnungstage"));
+  }
+  else if (paused(it)){ quality = "no"; reasons.push("Derzeit Pause – siehe Öffnungstage"); }
+  else if (it.sun === "closed"){ quality = "no"; reasons.push("Sonntags oder derzeit geschlossen – siehe Angabe zum Sonntag"); }
   else if (it.sun === "seasonal"){ quality = worst(quality,"check"); reasons.push("Saisonale Öffnung – aktuellen Zeitraum bestätigen"); }
   else if (it.sun === "derived"){ quality = worst(quality,"check"); reasons.push("Sonntagsöffnung nur abgeleitet – vorher bei der Quelle bestätigen"); }
   else if (it.sun !== "confirmed"){ quality = worst(quality,"check"); reasons.push("Sonntagsöffnung nicht belegt – vorher prüfen"); }
   const state = worst(worst(radius, budget), quality);
-  if (state === "ok" && reasons.length === 0) reasons.push("Amtliche Quelle, sonntags bestätigt, innerhalb von Budget und Wegstrecke.");
-  return {state, reasons,within:it.sun!=="closed" && budget==="ok" && radius==="ok" && it.dist!=null};
+  if (state === "ok" && reasons.length === 0) reasons.push("Amtliche Quelle, " + (f.dates ? "laut Angabe " + WHEN[f.when] + " offen" : "sonntags bestätigt") + ", innerhalb von Budget und Wegstrecke.");
+  const closed = quality === "no";
+  return {state, reasons, closed, within:!closed && budget==="ok" && radius==="ok" && it.dist!=null};
 }
 
 function unitCost(it,size){
@@ -292,8 +433,9 @@ function costBand(it,size){
   return {label:"Kosten unklar", free:false};
 }
 
-/* ---------- Render ---------- */function detailCard(it, ev){
-  const cb = costBand(it,readFilters().gs);
+/* ---------- Render ---------- */
+function detailCard(it, ev){
+  const cb = costBand(it,readFilters().gs), sundayPrice = it.wcpp == null ? null : DATA.find(p => p.k === it.k) || it;
   const dist = it.dist == null ? "ortsunabhängig" : TIER[tierKey(it.dist)] + " · ca. " + km(it.dist);
   const stepTag = it.step === true ? `<span class="tag">♿ stufenfrei</span>` : "";
   const bookTag = it.book === true ? `<span class="tag">✎ Anmeldung nötig</span>` : "";
@@ -314,7 +456,7 @@ function costBand(it,size){
     </div>
     <p class="sum">${esc(it.sum)}</p>
     <div class="tags">
-      <span class="tag ${cb.free?"free":""}">${esc(cb.label)}</span>
+      <span class="tag ${cb.free?"free":""}">${esc(cb.label)}${it.priceNote?" · "+it.priceNote:""}</span>
       <span class="tag">${ENV[it.env] || "Umgebung unklar"}</span>
       <span class="tag">Sonntag: ${SUN[it.sun] || "nicht belegt"}</span>
       <span class="tag">${esc(it.dmin)}–${esc(it.dmax)} Min.</span>
@@ -327,7 +469,9 @@ function costBand(it,size){
       <summary>Details, Quelle &amp; Vorbereitung</summary>
       <div class="more-body">
         <div class="blk"><b>Sonntag</b>${esc(it.sunT)}</div>
+        ${daysText(it)?`<div class="blk"><b>Öffnungstage</b>${esc(daysText(it))}</div>`:""}
         ${it.acc?`<div class="blk"><b>Zugänglichkeit</b>${esc(it.acc)}</div>`:""}
+        ${sundayPrice?`<div class="blk"><b>Preis nach Tag</b>Sonntags ${sundayPrice.cost==="free"?"Eintritt frei":sundayPrice.cost==="known"&&sundayPrice.cpp!=null?eur(sundayPrice.cpp)+" p. P.":"nicht belegt"}, an Werktagen ${it.wcpp?eur(it.wcpp)+" p. P.":"Eintritt frei"}</div>`:""}
         ${it.add?`<div class="blk"><b>Zusatzkosten / Tarife</b>${esc(it.add)}</div>`:""}
         <div class="blk"><b>Vorbereitung</b>${esc(it.prep)}</div>
         <div class="blk"><b>Plan B</b>${esc(it.planB)}</div>
@@ -348,6 +492,7 @@ function costBand(it,size){
 /* ---------- Filter state ---------- */
 function readFilters(){
   return {
+    when, dates: pickDates(when),
     q: $("q").value.trim().toLowerCase(),
     maxRad: +$("rad").value,
     bp: Math.max(0, +$("bp").value || 0),
@@ -393,36 +538,79 @@ function syncPresets(){
     b.setAttribute("aria-pressed", def && presetActive(def) ? "true" : "false");
   });
 }
-let limit=12, rain=false, bus=false, savedOnly=false, current=null;
+let limit=12, rain=false, bus=false, savedOnly=false, current=null, when="", view="cards";
 let saved=new Set();
 try {
   const keys=JSON.parse(localStorage.getItem('main-favorites')||'[]');
   if(Array.isArray(keys)) saved=new Set(keys.filter(k=>typeof k==='string'));
 } catch {}
 function safeLink(url){try{return ['http:','https:'].includes(new URL(url).protocol)}catch{return false}}
-function cover(it){
+function symbolOf(it){
   const options={tiere:'deer',hallenbad:'pool','freibad-see':'pool','garten-park':'park','museum-kultur':'museum','wald-natur':'forest',aussicht:'trail'};
-  const kind=Object.keys(options).find(t=>it.tags.includes(t));
-  if(!kind)return '<span class="abstract">'+esc(it.ty)+'</span>';
-  const image=options[kind];
-  return '<img loading="lazy" src="'+(window.EMBEDDED_IMAGES?.[image]||'bilder/'+image+'.webp')+'" alt="">';
+  return options[Object.keys(options).find(t=>it.tags.includes(t))]||'';
+}
+const symbolSrc=name=>window.EMBEDDED_IMAGES?.[name]||'bilder/'+name+'.webp';
+function cover(it){
+  if(it.photo)return '<img class="photo" loading="lazy" src="'+esc(it.photo.src)+'" alt="'+esc(it.photo.alt)+'">';
+  const name=symbolOf(it);
+  return name?'<img class="symbol" loading="lazy" src="'+symbolSrc(name)+'" alt="">':'<span class="abstract">'+esc(it.ty)+'</span>';
+}
+function credit(p){
+  const link=(url,text)=>safeLink(url)?'<a href="'+esc(url)+'" rel="noopener noreferrer" target="_blank">'+esc(text)+'</a>':esc(text);
+  return 'Foto: '+esc(p.author)+' · '+link(p.licenseUrl,p.license)+(safeLink(p.sourceUrl)?' · '+link(p.sourceUrl,'Quelle ↗'):'')+' · Größe und Ausschnitt angepasst';
 }
 function favorite(it){
   const marked=saved.has(it.k);
   return '<button class="heart" data-fav="'+esc(it.k)+'" aria-label="'+esc(it.t)+(marked?' entfernen':' merken')+'" aria-pressed="'+marked+'">'+(marked?'♥':'♡')+'</button>';
 }
 function groupCost(it,size){
-  if(it.sun==='closed')return 'Derzeit geschlossen';
-  return costBand(it,size).free?'Eintritt frei':it.cost==='known'&&it.cpp!=null?eur(unitCost(it,size)*size)+' gesamt':'Preis prüfen';
+  if((paused(it)||it.sun==='closed'&&!it.days?.length)&&openIn(it,pickDates(when)||[SUNDAY])!=='open')return 'Derzeit geschlossen';
+  return (costBand(it,size).free?'Eintritt frei':it.cost==='known'&&it.cpp!=null?eur(unitCost(it,size)*size)+' gesamt':'Preis prüfen')+(it.priceNote?' ('+it.priceNote+')':'');
 }
-function renderOverview(rows,f){
-  const lead=rows.find(r=>r.it.k==='gramschatzer-pfade');
-  $('hero').hidden=!lead||lead.ev.state==='no'||Boolean(f.q)||savedOnly||$('grid').classList.contains('list');
-  if(lead)$('lead').textContent=lead.it.loc+' · '+String(lead.it.dist).replace('.',',')+' km · '+groupCost(lead.it,f.gs);
+/* Vorschlag oben: folgt der Jahreszeit und den Filtern. Im Winter zuerst drinnen, sonst zuerst draußen,
+   „Passt“ immer vor „Vorher prüfen“. Unter gleich guten Zielen wechselt er wöchentlich. Alle Angaben
+   kommen aus dem Katalog, die Überschrift folgt aus Kategorie und Art des Ausflugs. */
+let heroKey='';
+function heroPick(rows,f){
+  const dates=f.dates||[SUNDAY];
+  const rank=({it,ev})=>(ev.state==='ok'?0:4)+(it.env===(WINTER?'indoor':'outdoor')?0:it.env==='mixed'?1:2)+(it.dist>50?.5:0);
+  const fit=rows.filter(({it,ev})=>ev.state!=='no'&&openIn(it,dates)!=='closed'&&!/gedenk|friedhof/i.test(it.t+' '+it.ty));
+  const best=Math.min(...fit.map(rank)),pool=fit.filter(r=>rank(r)===best).sort((a,b)=>a.it.k<b.it.k?-1:1);
+  const week=Math.floor((Date.parse(TODAY)/86400000+3)/7);
+  return pool.find(r=>r.it.k===heroKey)||pool[week%pool.length];
+}
+function heroLine(it){
+  const text=it.ty+' '+it.t,lines=[['hallenbad',/./,'Ab ins Wasser.'],['tiere',/./,'Ab zu den Tieren.'],['museum-kultur',/museum|kunsthalle|galerie/i,'Ab ins Museum.'],
+    ['wissenschaft',/museum/i,'Ab ins Museum.'],['wald-natur',/wald/i,'Ab in den Wald.'],['garten-park',/garten|park/i,WINTER?'Ab nach draußen.':'Ab ins Grüne.'],['aussicht',/./,'Rauf zur Aussicht.']];
+  return lines.find(([tag,kind])=>it.tags.includes(tag)&&kind.test(text))?.[2]||'Main mal raus!';
+}
+function renderHero(rows,f){
+  const lead=view==='cards'&&!f.q&&!savedOnly?heroPick(rows,f):null;
+  $('hero').hidden=!lead;
+  if(!lead)return;
+  const {it,ev}=lead,name=symbolOf(it),img=$('heroImg'),src=it.photo?it.photo.src:name?symbolSrc(name):'';
+  heroKey=it.k;
+  $('heroKicker').textContent=f.when==='heute'?'Idee für heute':f.when?'Idee fürs Wochenende':WINTER&&it.env==='indoor'?'Sonntagsidee · drinnen im Winter':'Sonntagsidee';
+  $('heroLine').textContent=heroLine(it);
+  $('lead').innerHTML='<b>'+esc(it.t)+'</b><br>'+esc(it.loc)+(it.dist==null?'':' · '+km(it.dist))+' · '+groupCost(it,f.gs)+(ev.state==='check'?' · '+AMP.check:'');
+  $('heroGo').dataset.show=it.k;
+  $('heroGo').setAttribute('aria-label',it.t+' ansehen');
+  img.hidden=!src;img.alt=it.photo?it.photo.alt:'';
+  if(src&&img.dataset.of!==it.k){img.src=src;img.dataset.of=it.k}
+  $('heroCredit').innerHTML=it.photo?credit(it.photo):name?'Symbolbild':'';
+}
+function tile({it,ev},f){
+  const key=esc(it.k);
+  return '<article class="tile"><div class="picture"><button data-show="'+key+'" aria-label="'+esc(it.t)+'">'+cover(it)+'</button>'+favorite(it)+'</div><div class="copy"><small>'+esc(it.loc)+'</small><h3><button data-show="'+key+'">'+esc(it.t)+'</button></h3><small>'+(it.dist==null?'':km(it.dist)+' · ')+esc(it.dmin)+'–'+esc(it.dmax)+' Min. · '+(ENV[it.env]||'Umgebung unklar')+'</small>'+(f.dates||sundayException(it)?'<small class="day">'+(f.dates?dayText(it,f):sundayException(it))+'</small>':'')+'<div class="price">'+groupCost(it,f.gs)+' <span class="flag '+ev.state+'">'+AMP[ev.state]+'</span></div></div><button class="bare" data-show="'+key+'">Details</button></article>';
+}
+function renderOverview(rows,f,sure){
+  renderHero(rows,f);
   $('saved').textContent='♡ Merkliste ('+saved.size+')';
   $('saved').setAttribute('aria-pressed',String(savedOnly));
   $('bus').setAttribute('aria-pressed',String(bus));
   $('rain').setAttribute('aria-pressed',String(rain));
+  $('today').setAttribute('aria-pressed',String(when==='heute'));
+  $('weekend').setAttribute('aria-pressed',String(when==='wochenende'));
   const labels=[...activeThemes].map(t=>TAGS[t]);
   if(f.maxRad!==120)labels.push(f.maxRad+' km');
   if(f.env)labels.push(ENV[f.env]);
@@ -432,29 +620,116 @@ function renderOverview(rows,f){
   if(f.accOnly)labels.push('Stufenfrei');
   $('chips').textContent=labels.join(' · ');
   $('filterToggle').textContent=($('filters').hidden?'Filter':'Schließen')+(labels.length?' ('+labels.length+')':'');
-  $('grid').innerHTML=rows.slice(0,limit).map(({it,ev})=>{
-    const key=esc(it.k);
-    return '<article class="tile"><div class="picture"><button data-show="'+key+'" aria-label="'+esc(it.t)+'">'+cover(it)+'</button>'+favorite(it)+'</div><div class="copy"><small>'+esc(it.loc)+'</small><h3><button data-show="'+key+'">'+esc(it.t)+'</button></h3><small>'+(it.dist==null?'':km(it.dist)+' · ')+esc(it.dmin)+'–'+esc(it.dmax)+' Min. · '+(ENV[it.env]||'Umgebung unklar')+'</small><div class="price">'+groupCost(it,f.gs)+' <span class="flag '+ev.state+'">'+AMP[ev.state]+'</span></div></div><button class="bare" data-show="'+key+'">Details</button></article>';
-  }).join('');
-  $('more').hidden=rows.length<=limit;
+  const parts=rows.slice(0,limit).map(r=>tile(r,f)),unsure=rows.length-sure;
+  if(unsure&&sure<parts.length)parts.splice(sure,0,'<h3 class="split">Öffnung '+WHEN[f.when]+' unklar ('+unsure+') <small>Hier fehlt eine belegte Angabe. Vorher bei der Quelle nachsehen.</small></h3>');
+  $('grid').innerHTML=view==='map'?'':parts.join('');
+  $('more').hidden=view==='map'||rows.length<=limit;
   $('more').textContent='Weitere '+Math.min(12,Math.max(0,rows.length-limit))+' Ziele zeigen';
+  renderMap(rows);
 }
-function openPlace(it){
+
+/* ---------- Karte ----------
+   Leaflet und karte.js liegen auf dieser Seite. Beides und die Kartenbilder von OpenStreetMap werden erst
+   nach „Karte laden“ geholt. Die Offline-Ausgabe enthält keine Karte und sagt das. */
+let karte=null;
+function renderMap(rows){
+  $('mapBox').hidden=view!=='map';
+  $('grid').hidden=$('sort').hidden=view==='map';
+  if(view!=='map'||window.EMBEDDED_CATALOG)return;
+  const placed=rows.filter(r=>r.it.pos),rest=rows.filter(r=>!r.it.pos);
+  $('mapInfo').textContent=!rows.length?'':placed.length+(placed.length===1?' Ziel hat':' Ziele haben')+' eine Kartenposition'+(rest.length?', '+rest.length+(rest.length===1?' Ziel steht':' Ziele stehen')+' nur in der Liste darunter.':'.');
+  $('mapMissing').hidden=!rest.length;
+  $('mapMissing').innerHTML='<summary>Ohne Kartenposition ('+rest.length+')</summary><ul>'+rest.map(({it,ev})=>'<li><button class="bare" data-show="'+esc(it.k)+'">'+esc(it.t)+'</button> <small>'+esc(it.loc)+' · '+AMP[ev.state]+'</small></li>').join('')+'</ul>';
+  karte?.show(placed.map(({it,ev})=>({key:it.k,title:it.t,place:it.loc,state:ev.state,...it.pos})));
+}
+function fetchPart(tag,values){
+  return new Promise((done,failed)=>{
+    const el=Object.assign(document.createElement(tag),values,{onload:done,onerror:failed});
+    document.head.append(el);
+  });
+}
+$('mapLoad').onclick=async()=>{
+  if(karte||$('mapLoad').disabled)return;
+  $('mapLoad').disabled=true;$('mapLoad').textContent='Karte lädt …';
+  try{
+    if(!window.L)await Promise.all([fetchPart('link',{rel:'stylesheet',href:'vendor/leaflet/leaflet.css'}),fetchPart('script',{src:'vendor/leaflet/leaflet.js'})]);
+    if(!window.KARTE)await fetchPart('script',{src:'karte.js'});
+    $('mapAsk').hidden=true;$('mapArea').hidden=false;
+    karte=window.KARTE.create({el:$('mapCanvas'),esc,words:AMP,say:text=>{$('mapStatus').textContent=text},open:key=>{const it=DATA.find(p=>p.k===key);if(it)openPlace(it)}});
+    apply(true);
+    $('mapCanvas').focus({preventScroll:true});
+  }catch(e){
+    karte=null;$('mapAsk').hidden=false;$('mapArea').hidden=true;
+    $('mapAskText').textContent='Die Karte ließ sich nicht laden. Bitte die Verbindung prüfen und noch einmal versuchen. Kacheln und Liste funktionieren weiter.';
+  }
+  $('mapLoad').disabled=false;$('mapLoad').textContent='Karte laden';
+};
+$('mapAll').onclick=()=>karte?.fit();
+if(window.EMBEDDED_CATALOG){
+  $('mapAskText').textContent='Die Karte braucht Internet und ist in dieser Offline-Ausgabe nicht enthalten. Kacheln und Liste zeigen dieselben Ziele. Online gibt es sie unter '+CONFIG.siteUrl;
+  $('mapLoad').hidden=$('mapAskFine').hidden=true;
+}
+
+/* ---------- Details, eigener Link je Ziel und Zurück-Taste ----------
+   Ein geöffnetes Ziel ist ein eigener Verlaufseintrag (#…&ziel=<seed_key>) über der Liste. Zurück und der
+   Knopf „Zurück zur Auswahl“ nehmen denselben Weg: Sie gehen einen Eintrag zurück, Filter und Listenposition
+   bleiben. history.state.main kennzeichnet eigene Einträge, alles andere ist ein fremder oder eingefügter Link. */
+const TITLE=document.title;
+let seen='', atPlace=false;
+function setAddress(key,push=false){
+  const query=[serialize(readFilters()),key?'ziel='+encodeURIComponent(key):''].filter(Boolean).join('&');
+  try{history[push?'pushState':'replaceState']({main:true,ziel:key||null},'',query?'#'+query:location.pathname+location.search)}catch{}
+  seen=location.hash;atPlace=Boolean(key);
+}
+function placeKey(){return new URLSearchParams(location.hash.slice(1)).get('ziel')}
+function openPlace(it,push=true){
   current=it;
   const f=readFilters(),route='https://www.google.com/maps/dir/?api=1&origin=W%C3%BCrzburg+Hauptbahnhof&destination='+encodeURIComponent(it.t+', '+it.loc);
-  $('inside').innerHTML='<div class="picture">'+cover(it)+favorite(it)+'</div><div class="calculation"><label>Personen <input id="people" type="number" min="1" max="'+CONFIG.maxGroup+'" value="'+f.gs+'"></label><strong id="total" role="status"></strong><small>Planwert ohne Anfahrt und Extras</small></div><p><a target="_blank" rel="noopener noreferrer" href="'+route+'">Anfahrt in Google Maps prüfen</a></p><div id="facts"></div>';
+  $('inside').innerHTML='<div class="picture'+(it.photo?' real':'')+'">'+cover(it)+favorite(it)+'</div>'+(it.photo?'<p class="credit">'+credit(it.photo)+'</p>':'')+'<div class="calculation"><label>Personen <input id="people" type="number" min="1" max="'+CONFIG.maxGroup+'" value="'+f.gs+'"></label><strong id="total" role="status"></strong><small>Planwert ohne Anfahrt und Extras</small></div><p><a target="_blank" rel="noopener noreferrer" href="'+route+'">Anfahrt in Google Maps prüfen</a></p><div id="facts"></div>';
   const update=()=>{
-    const now=readFilters();
-    $('total').textContent=groupCost(it,now.gs);
-    $('facts').innerHTML=detailCard(it,evaluate(it,now));
+    const now=readFilters(),day=forDay(it,now);
+    $('total').textContent=groupCost(day,now.gs);
+    $('facts').innerHTML=detailCard(day,evaluate(day,now));
   };
   $('people').oninput=e=>{
     if(e.target.value&&e.target.validity.valid){$('gs').value=e.target.value;apply(true);update()}
     else $('total').textContent='Personenzahl von 1 bis '+CONFIG.maxGroup+' eingeben';
   };
   update();
-  $('detail').showModal();
+  $('shareNote').textContent='';$('linkNote').hidden=true;
+  if(!$('detail').open)$('detail').showModal();
   $('detail').scrollTop=0;
+  document.title=it.t+' · Main mal raus!';
+  setAddress(it.k,push);
+}
+/* Geteilt wird nur das Ziel, nicht die eigene Gruppengröße oder das Budget. */
+function shareUrl(it){return (window.EMBEDDED_CATALOG?CONFIG.siteUrl:location.origin+location.pathname)+'#ziel='+encodeURIComponent(it.k)}
+$('share').onclick=async()=>{
+  const it=current,url=shareUrl(it),note=$('shareNote');
+  if(navigator.share)try{await navigator.share({title:it.t,text:it.t+' – '+it.loc,url});return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);note.textContent='Link kopiert. Er öffnet genau dieses Ziel.'}
+  catch{note.innerHTML='<label>Link zum Kopieren <input readonly value="'+esc(url)+'"></label>';note.querySelector('input').select()}
+};
+/* Adresse hat sich geändert: Zurück/Vor, Wischgeste oder ein in die offene Seite eingefügter Link.
+   Anker ohne "=" wie der Sprunglink #results sind keine Filter. */
+function followAddress(){
+  const h=location.hash.slice(1);
+  if(h&&!h.includes('='))return;
+  const own=history.state?.main===true,key=placeKey(),it=DATA.find(p=>p.k===key);
+  if(own&&location.hash===seen)return;
+  if(own&&it){openPlace(it,false);return}
+  if($('detail').open)$('detail').close();
+  if(own&&atPlace){setAddress('');return}  // Ziel geschlossen: Filter und Liste bleiben, wie sie sind
+  const filters=new URLSearchParams(h);filters.delete('ziel');
+  if(!key||filters.toString()){toDefaults();readState(filters.toString())}
+  atPlace=false;apply();
+  openLinked(key,it);
+}
+/* Link mit Ziel: erst die Liste als Eintrag, darüber das Ziel – so führt Zurück auch hier zur Liste. */
+function openLinked(key,it,push=true){
+  $('linkNote').hidden=!key||Boolean(it);
+  if(it)openPlace(it,push);
+  else if(key)$('linkNote').textContent='Das verlinkte Ziel gibt es hier nicht (mehr). Vielleicht wurde es umbenannt oder herausgenommen. Unten steht die aktuelle Auswahl, die Suche hilft weiter.';
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-fav],button[data-show]');
@@ -470,20 +745,25 @@ document.addEventListener('click',e=>{
   ([...area.querySelectorAll('.heart')].find(x=>x.dataset.fav===it.k)||$('saved')).focus({preventScroll:true});
 });
 $('detail').onclose=()=>{
-  const origin=[...$('grid').querySelectorAll('[data-show]')].find(x=>x.dataset.show===current?.k);
+  if($('detail').open)return;
+  document.title=TITLE;
   const at=document.activeElement;  // nach neuem Rendern ist der Auslöser weg; der Fokus steht dann noch im geschlossenen Dialog
-  if(!at||at===document.body||$('detail').contains(at))(origin||$('q')).focus({preventScroll:true});
+  if((!at||at===document.body||$('detail').contains(at))&&!(view==='map'&&karte?.focus(current?.k)))
+    ([...$('grid').querySelectorAll('[data-show]')].find(x=>x.dataset.show===current?.k)||$('results')).focus({preventScroll:true});
+  if(history.state?.ziel)history.back();
 };
 $('filterToggle').onclick=()=>{$('filters').hidden=!$('filters').hidden;$('filterToggle').setAttribute('aria-expanded',String(!$('filters').hidden));apply(true)};
 $('filters').onsubmit=e=>e.preventDefault();
+for(const [id,name] of [['today','heute'],['weekend','wochenende']])$(id).onclick=()=>{when=when===name?'':name;apply()};
 $('rain').onclick=()=>{rain=!rain;apply()};
 $('bus').onclick=()=>{bus=!bus;apply()};
 $('more').onclick=()=>{limit+=12;apply(true)};
 $('saved').onclick=()=>{savedOnly=!savedOnly;apply()};
 $('clear').onclick=()=>$('reset').click();
-for(const name of ['list','cards'])$(name).onclick=()=>{
+for(const name of ['cards','list','map'])$(name).onclick=()=>{
+  view=name;
   $('grid').classList.toggle('list',name==='list');
-  for(const key of ['list','cards'])$(key).setAttribute('aria-pressed',String(key===name));
+  for(const key of ['cards','list','map'])$(key).setAttribute('aria-pressed',String(key===name));
   apply(true);
 };
 function apply(keep=false){
@@ -492,8 +772,9 @@ function apply(keep=false){
   $("radOut").textContent = f.maxRad + " km";
   syncPresets();
 
-  let rows = DATA.map(it => ({it, ev: evaluate(it, f)}));
-  rows = rows.filter(({it,ev}) => {
+  let shutCount = 0;
+  let rows = DATA.map(p => forDay(p, f)).map(it => ({it, ev: evaluate(it, f), open: f.dates ? openIn(it, f.dates) : "open"}));
+  rows = rows.filter(({it,ev,open}) => {
     if(savedOnly&&!saved.has(it.k))return false;
     if($("fit").checked&&!ev.within)return false;
     if(bus&&!it.tags.includes("ohne-auto"))return false;
@@ -507,15 +788,16 @@ function apply(keep=false){
     if (f.dur && it.dmin > +f.dur) return false;
     if (activeThemes.size && ![...activeThemes].some(t => it.tags.includes(t))) return false;
     if (f.tier && (it.dist == null || tierKey(it.dist) !== f.tier)) return false;
-    if (f.sunOnly && it.sun !== "confirmed") return false;
+    if (f.sunOnly && it.sun !== "confirmed" && !it.extra.includes(SUNDAY)) return false;
     if (f.accOnly && it.step !== true) return false;
-    if (f.freeOnly && it.sun==="closed") return false;
-    if (f.freeOnly && !(it.cost === "free" && it.cpp === 0)) return false;
+    if (f.freeOnly && (!f.dates && ev.closed || !(it.cost === "free" && it.cpp === 0))) return false;
+    if (open === "closed"){ shutCount++; return false; }
     return true;
   });
 
   const rank = {ok:0,check:1,no:2};
   rows.sort((a,b) => {
+    if (a.open !== b.open) return a.open === "open" ? -1 : 1;
     if(f.q&&f.sort==="fit"){const exact=r=>norm(r.it.t).includes(norm(f.q));if(exact(a)!==exact(b))return exact(a)?-1:1}
     if (f.sort === "az") return a.it.t.localeCompare(b.it.t,"de");
     if (f.sort === "price"){
@@ -531,36 +813,40 @@ function apply(keep=false){
     const da = a.it.dist==null?9999:a.it.dist, db = b.it.dist==null?9999:b.it.dist;
     return da-db;
   });
-  renderOverview(rows,f);
+  /* Bei gewähltem Tag zählen Überschrift und Ampel nur Ziele mit belegter Öffnung; unklare stehen für sich. */
+  const sure = rows.filter(r => r.open === "open"), unsure = rows.length - sure.length;
+  renderOverview(rows,f,sure.length);
   $("empty").hidden = rows.length > 0;
-  $("count").textContent = rows.length;
-  $("noun").textContent=rows.length===1?"Ergebnis":"Ergebnisse";
-  $("nOk").textContent = rows.filter(r=>r.ev.state==="ok").length;
-  $("nCheck").textContent = rows.filter(r=>r.ev.state==="check").length;
-  $("nNo").textContent = rows.filter(r=>r.ev.state==="no").length;
+  $("count").textContent = sure.length;
+  $("noun").textContent = f.dates ? "laut Angabe " + WHEN[f.when] + " offen" : sure.length===1 ? "Ergebnis" : "Ergebnisse";
+  $("nOk").textContent = sure.filter(r=>r.ev.state==="ok").length;
+  $("nCheck").textContent = sure.filter(r=>r.ev.state==="check").length;
+  $("nNo").textContent = sure.filter(r=>r.ev.state==="no").length;
+  $("dayNote").hidden = !f.dates;
+  $("dayNote").textContent = f.dates ? f.dates.map(d => DAYS[weekday(d)-1] + ", " + dmy(d)).join(" und ") + ": " + sure.length + " offen, " + unsure + " mit unklarer Öffnung" + (unsure ? " (am Ende)" : "") + ", " + shutCount + " geschlossen (ausgeblendet). Uhrzeiten bei der Quelle prüfen." : "";
   writeHash(f);
 }
 
 /* ---------- Teilbare Filter-Links + lokale Speicherung (nur Einstellungswerte, keine Personendaten) ---------- */
-const DEF = {q:"",rad:"120",bp:"10",bg:"120",gs:"8",env:"",tier:"",dur:"",t:"",sun:"0",acc:"0",free:"0",sort:"fit",bus:"0",rain:"0",fit:"0"};
+const DEF = {q:"",rad:"120",bp:"10",bg:"120",gs:"8",env:"",tier:"",dur:"",t:"",sun:"0",acc:"0",free:"0",sort:"fit",bus:"0",rain:"0",fit:"0",wann:""};
 function serialize(f){
   const cur = {q:f.q, rad:String(f.maxRad), bp:String(f.bp), bg:String(f.bg), gs:String(f.gs),
                env:f.env, tier:f.tier, dur:f.dur, t:[...activeThemes].join(","),
-               sun:f.sunOnly?"1":"0", acc:f.accOnly?"1":"0", free:f.freeOnly?"1":"0", sort:f.sort, bus:bus?"1":"0", rain:rain?"1":"0", fit:$("fit").checked?"1":"0"};
+               sun:f.sunOnly?"1":"0", acc:f.accOnly?"1":"0", free:f.freeOnly?"1":"0", sort:f.sort, bus:bus?"1":"0", rain:rain?"1":"0", fit:$("fit").checked?"1":"0", wann:when};
   const p = new URLSearchParams();
   for (const k in cur) if (cur[k] !== DEF[k]) p.set(k, cur[k]);
   return p.toString();
 }
 function writeHash(f){
-  const s = serialize(f);
-  try { history.replaceState(null, "", s ? "#" + s : location.pathname + location.search); } catch(e){}
-  try { localStorage.setItem("sf-state", s); } catch(e){}
+  setAddress($("detail").open && current ? current.k : "");
+  try { localStorage.setItem("sf-state", serialize(f)); } catch(e){}
 }
 function readState(str){
   if (!str) return;
   try {
     const p = new URLSearchParams(str);
     bus=p.get("bus")==="1";rain=p.get("rain")==="1";$("fit").checked=p.get("fit")==="1";
+    when=Object.hasOwn(WHEN,p.get("wann"))?p.get("wann"):"";
     if (p.has("q")) $("q").value = p.get("q");
     if (p.has("rad")) $("rad").value = p.get("rad");
     if (p.has("bp")) $("bp").value = p.get("bp");
@@ -581,6 +867,13 @@ function readState(str){
     if (!$("sort").value) $("sort").value = "fit";
     syncNumbers();
   } catch(e){}
+}
+
+function toDefaults(){
+  $("q").value=""; $("rad").value=120; $("bp").value=10; $("bg").value=120; $("gs").value=8;
+  $("env").value=""; $("tier").value=""; $("dur").value=""; $("sun").checked=false; $("acc").checked=false; $("free").checked=false; $("sort").value="fit";
+  activeThemes.clear(); rain=bus=savedOnly=$("fit").checked=false; when="";
+  document.querySelectorAll(".tchip").forEach(b => b.setAttribute("aria-pressed","false"));
 }
 
 /* ---------- Init: Katalog laden, dann verdrahten ----------
@@ -620,25 +913,14 @@ function readState(str){
       $(id).addEventListener($(id).tagName==="SELECT"?"change":"input", apply);
     });
     ["gs","bp","bg"].forEach(id => $(id).addEventListener("change", syncNumbers));
-    const toDefaults = () => {
-      $("q").value=""; $("rad").value=120; $("bp").value=10; $("bg").value=120; $("gs").value=8;
-      $("env").value=""; $("tier").value=""; $("dur").value=""; $("sun").checked=false; $("acc").checked=false; $("free").checked=false; $("sort").value="fit";
-      activeThemes.clear(); rain=bus=savedOnly=$("fit").checked=false;
-      document.querySelectorAll(".tchip").forEach(b => b.setAttribute("aria-pressed","false"));
-    };
     $("reset").addEventListener("click", () => {
       toDefaults();
       try { localStorage.removeItem("sf-state"); } catch(e){}
       apply();
     });
-    /* Geteilter Link in der bereits offenen Seite (oder Zurück-Taste): Filter aus der Adresse übernehmen.
-       Anker ohne "=" wie der Sprunglink #results sind keine Filter. */
-    addEventListener("hashchange", () => {
-      const h = location.hash.slice(1);
-      if (h && !h.includes("=")) return;
-      if ($("detail").open) $("detail").close();
-      toDefaults(); readState(h); apply();
-    });
+    /* Browser melden Zurück/Vor als popstate, eingefügte Links je nach Fall zusätzlich als hashchange. */
+    addEventListener("popstate", followAddress);
+    addEventListener("hashchange", followAddress);
     document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => {
       const def = PRESETS[b.dataset.p];
       if (!def) return;
@@ -653,10 +935,17 @@ function readState(str){
       apply();
     }));
 
-    /* Wiederherstellen: geteilter Link (Hash) gewinnt vor lokal gespeicherten Einstellungen */
-    if (location.hash && location.hash.length > 1) readState(location.hash.slice(1));
+    if (DATA.some(it => it.photo)) $("photoLine").textContent = "Fotos der Ziele mit Nachweis in den Details, Bilder mit dem Schild „Symbolbild“ von Unsplash.";
+
+    /* Wiederherstellen: Filter aus einem geteilten Link (Hash) gewinnen vor lokal gespeicherten Einstellungen.
+       Ein Link, der nur ein Ziel nennt, lässt die eigenen Einstellungen stehen. */
+    const h = location.hash.includes("=") ? location.hash.slice(1) : "", shared = new URLSearchParams(h), key = shared.get("ziel");
+    const reloaded = Boolean(key) && history.state?.ziel === key;  // neu geladen: Die Liste liegt schon darunter
+    shared.delete("ziel");
+    if (shared.toString()) readState(shared.toString());
     else { let s = ""; try { s = localStorage.getItem("sf-state") || ""; } catch(e){} readState(s); }
     apply();
+    openLinked(key, DATA.find(p => p.k === key), !reloaded);
   })
   .catch(() => { $("loaderr").hidden = false; });
 

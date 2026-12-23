@@ -10,6 +10,7 @@ Besucherin: Budget pro Person, Budget pro Gruppe, Gruppengröße, maximale Wegst
 Einstellungen und gemerkte Ziele bleiben im lokalen Browser. Beim Öffnen externer
 Links gelten die Bedingungen des jeweiligen Anbieters. Die Routenabfrage übergibt
 den Würzburger Hauptbahnhof als Start und den Zielnamen mit Ort an Google Maps.
+Die Kartenansicht ruft erst nach „Karte laden“ Kartenbilder bei OpenStreetMap ab.
 
 ---
 
@@ -18,6 +19,9 @@ den Würzburger Hauptbahnhof als Start und den Zielnamen mit Ort an Google Maps.
 | Datei | Zweck |
 |---|---|
 | `index.html`, `planer.css`, `bilder/` | Ausflugsplaner, Filter, Ampel und lokale Symbolbilder |
+| `bilder/orte/` | echte Fotos einzelner Ziele (Feld `photo`, mit Lizenznachweis) |
+| `karte.js`, `vendor/leaflet/` | Kartenansicht mit lokal mitgeliefertem Leaflet; wird erst nach „Karte laden“ geholt |
+| `manifest.webmanifest`, `bilder/symbol*`, `bilder/vorschau.jpg` | Startbildschirm-Symbol und Vorschaubild beim Verschicken eines Links |
 | `vorlagen.html` | Unterseite: ortsunabhängige Aktivitätsvorlagen, gruppiert nach Schlecht-/Schönwetter |
 | `catalog.json` | **die Datenquelle**: alle Einträge, Quellen und Prüfdaten |
 | `events.json` | kuratierte, zeitlich begrenzte Hinweise (laufen automatisch ab) |
@@ -25,7 +29,8 @@ den Würzburger Hauptbahnhof als Start und den Zielnamen mit Ort an Google Maps.
 | `sonntagsfinder-vorlagen-offline.html` | Offline-Ausgabe der Vorlagenseite |
 | `make-offline.ps1` | erzeugt beide Offline-Dateien mit Katalog, Layout und Bildern |
 | `check-catalog.mjs` | lokale Plausibilitätsprüfung und Wartungsliste ohne Netzwerkzugriff |
-| `check-seite.mjs` | Tests für Ampel, Winterhinweis, Gruppenrechnung, Datenstand-Hinweis, geteilte Links und Offline-Stand |
+| `check-felder.mjs` | Regeln für die optionalen Felder (Öffnungstage, Werktagspreis, Foto, Position), von beiden Prüfungen benutzt |
+| `check-seite.mjs` | Tests für Ampel, Öffnungstage, Winterhinweis, Gruppenrechnung, Datenstand-Hinweis, Links und Zurück-Taste, Fotos, Karte, Vorschlag oben und Offline-Stand |
 | `check-links.ps1` | Redaktionswerkzeug: prüft alle Quell-/Booking-URLs und listet fällige Reviews |
 | `KANDIDATEN.md` | redaktioneller Arbeitsvorrat auf dem Weg zu ~100 Einträgen (unverifiziert) |
 | `README.md` | dieses Dokument |
@@ -46,9 +51,24 @@ mit unbekannten Preisen aus. Die Rechnung verwendet reguläre
 Einzelpreise und ab der hinterlegten Mindestgröße den Gruppentarif.
 Rabatte, Anfahrt und Extras vorher beim Anbieter klären.
 
+### Echte Fotos
+
+Hat ein Ziel ein `photo`, erscheint dieses Bild mit Bildbeschreibung; Name, Lizenz und Quelle
+stehen in den Details und am Startbild. Fehlt Datei, Urheber oder Lizenz, bleibt das Symbolbild.
+
+```json
+"photo": {"file": "bilder/orte/<seed_key>.webp", "author": "Name laut Quelle", "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source_url": "https://commons.wikimedia.org/wiki/File:…",
+  "alt": "Was auf dem Bild zu sehen ist"}
+```
+
+Erlaubt sind nur CC0, Public Domain, CC BY und CC BY-SA. Querformat etwa 620 × 430 Pixel als WebP passt
+zu den Kacheln. Die Offline-Ausgabe enthält diese Fotos nicht: Schon bei 50 KB je Bild kämen für
+100 Ziele rund 7 MB zusammen, und die Datei soll für Mail und USB-Stick handlich bleiben.
+
 ### Symbolbilder
 
-Die Fotos stehen für Kategorien und zeigen keine bestätigten Standorte.
+Die Fotos stehen für Kategorien und zeigen keine bestätigten Standorte. Sie tragen das Schild „Symbolbild“.
 Sie werden lokal ausgeliefert. Quellen gemäß [Unsplash-Lizenz](https://unsplash.com/license)
 sind [Wald](https://images.unsplash.com/photo-1441974231531-c6227db76b6e),
 [Garten](https://images.unsplash.com/photo-1585320806297-9794b3e4eeae),
@@ -78,6 +98,25 @@ Eine inhaltliche Änderung ist immer eine Änderung an `catalog.json` oder `even
   plausibel belegt ist (Stadtgebiet oder Bahnhalt am Ort). Neue Kategorien zuerst
   hier dokumentieren, dann in `index.html` (Konstante `TAGS`) ergänzen.
 - **Ampel**: rechnet clientseitig gegen Budget pro Person, Budget pro Gruppe und Gruppengröße.
+  Ohne gewählten Tag gilt sie dem nächsten Sonntag: Steht er in `closed_dates`, heißt es „Passt nicht“
+  mit Grund; steht er in `open_dates`, gilt das Ziel für diesen Sonntag als offen.
+- **Heute / Am Wochenende**: zeigt Ziele, die laut Angabe an diesem Tag offen sind (deutscher Kalendertag;
+  am Wochenende die verbleibenden Tage). Geschlossene sind ausgeblendet, Ziele ohne belegte Angabe stehen
+  unter „Öffnung unklar“ am Ende und werden nicht mitgezählt. Uhrzeiten kennt die Seite nicht. Die Regeln
+  stehen unter „Öffnungstage, Werktagspreis und Position“.
+- **Vorschlag oben**: wechselt wöchentlich und folgt Filtern und Jahreszeit. Dezember bis März zuerst
+  drinnen, sonst zuerst draußen; „Passt“ vor „Vorher prüfen“; nie ein Ziel, das am nächsten Sonntag (oder
+  am gewählten Tag) geschlossen ist, und keine Gedenkorte. Die Überschrift folgt aus Kategorie und Art.
+- **Karte**: zeigt die gerade gefilterten Ziele mit Position, Farbe und Zeichen nach Ampel. Nahe Punkte werden
+  zusammengefasst und lassen sich als Liste öffnen. Gestrichelt heißt: Lage nur ungefähr. Ziele ohne Position
+  stehen darunter. Vor „Karte laden“ gibt es keinen Abruf außerhalb der eigenen Adresse, die Zustimmung gilt bis
+  zum Neuladen. Leaflet 1.9.4 stammt unverändert aus dem npm-Paket (BSD-2-Clause, Text in `vendor/leaflet/LICENSE`;
+  `leaflet.js` mit LF-Zeilenenden, wie im Repository: SHA-256 `db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a`). Kartenbilder:
+  tile.openstreetmap.org nach deren [Nutzungsregeln](https://operations.osmfoundation.org/policies/tiles/).
+- **Links und Zurück-Taste**: Ein geöffnetes Ziel hat die eigene Adresse `#ziel=<seed_key>`, bei gesetzten Filtern
+  `#gs=30&ziel=<seed_key>`. „Teilen“ verschickt nur das Ziel, nicht Gruppengröße oder Budget. Zurück schließt nur
+  die Details. Deshalb einen `seed_key` nach der Veröffentlichung nicht mehr ändern: Alte Links zeigen sonst nur
+  den Hinweis, dass es das Ziel nicht mehr gibt.
 - **Winterhinweis**: Von Dezember bis März (deutscher Kalendertag) stehen Außenziele mit Wegen in
   Schluchten, an Wasserfällen, in Wald, Berg und Weinberg oder zu Aussichtspunkten höchstens auf
   „Vorher prüfen“, mit Hinweis auf Eis, Schnee und mögliche Sperrungen. Ab April entfällt er von selbst.
@@ -90,6 +129,22 @@ Eine inhaltliche Änderung ist immer eine Änderung an `catalog.json` oder `even
   Link (URL-Hash) hat Vorrang vor gespeicherten Einstellungen.
 - **Ticket-Links**: Einträge mit `booking_url` zeigen einen „Tickets & Buchung“-Button
   (z. B. experimenta Heilbronn, PLAYMOBIL-FunPark, Wildpark Bad Mergentheim).
+
+### Öffnungstage, Werktagspreis und Position (optionale Felder)
+
+| Feld | Bedeutung |
+|---|---|
+| `open_days` | Wochentage, an denen derzeit geöffnet ist: `1` = Montag bis `7` = Sonntag. `[]` = derzeit Pause, `null` oder fehlend = unklar. Frei zugängliche Orte: alle sieben |
+| `open_days_until` | bis zu diesem Tag gilt `open_days`, danach zählt die Angabe als unklar; `null` = kein Ende bekannt |
+| `closed_dates` | einzelne Schließtage `JJJJ-MM-TT` |
+| `open_dates` | einzelne Tage, an denen trotz Pause oder anderem Wochentag geöffnet ist |
+| `weekday_cost_per_person_cents` | Preis an Werktagen, wenn `cost_per_person_cents` nur sonntags gilt. Zählt, wenn von den gewählten Tagen kein Sonntag offen ist, und wird als Werktagspreis bezeichnet. Der Gruppentarif gilt dann nicht |
+| `lat`, `lon` | Position in Dezimalgrad |
+| `coords_exact` | `true` = geprüfte Lage, sonst „Lage ungefähr“ |
+
+Rangfolge: `closed_dates` vor `open_dates` vor `open_days`. Ein Tag darf nicht in beiden Listen stehen.
+`check-catalog.mjs` meldet falsche Werte, Widersprüche zu `sunday_status`, fehlende Bilddateien, unpassende
+Lizenzangaben und Positionen, die nicht zur Entfernung passen.
 
 ### Events pflegen (`events.json`)
 
@@ -122,7 +177,8 @@ läuft für sich; der Wechsel zwischen beiden klappt nur, wenn sie im selben Ord
 
 - **Weitergeben:** Datei per USB-Stick, internem Laufwerk oder Mailanhang verteilen –
   keine Installation, keine Rechte, kein IT-Aufwand.
-- **Grenzen:** Die Quell- und Ticket-Links im Detailbereich brauchen Internet;
+- **Grenzen:** Karte und echte Fotos sind nicht enthalten; statt der Karte steht ein Hinweis. „Teilen“
+  verschickt den Link zur öffentlichen Seite. Die Quell- und Ticket-Links im Detailbereich brauchen Internet;
   die Daten sind auf dem Stand des Erzeugungsdatums eingefroren (steht im Fußbereich).
 - **Aktualisieren:** Nach jeder Änderung an `catalog.json`/`events.json` neu erzeugen:
 
@@ -155,7 +211,8 @@ python -m http.server 8080
    `https://<DEIN-NAME>.github.io/sonntagsfinder/` erreichbar.
 5. **Einmalig:** In `index.html` oben im `CONFIG`-Block `repoIssues` auf
    `https://github.com/<DEIN-NAME>/sonntagsfinder/issues` setzen und committen.
-   Ab dann führt „Info melden“ auf GitHub-Issues statt auf die E-Mail-Adresse.
+   Dort steht auch `siteUrl`; bei anderer Adresse zusätzlich die `og:`-Angaben im Kopf von `index.html` und
+   `vorlagen.html` anpassen. Ab dann führt „Info melden“ auf GitHub-Issues statt auf die E-Mail-Adresse.
    (Die E-Mail-Adresse kann dort ebenfalls angepasst oder durch eine dedizierte
    Adresse ersetzt werden – für eine öffentliche Seite empfehlenswert.)
 
@@ -254,7 +311,8 @@ und `staleShare` in `CONFIG`, `index.html`). Er verschwindet mit der Pflege von 
 - Entfernungsangaben wurden mit OpenStreetMap-Daten erarbeitet:
   © [OpenStreetMap-Mitwirkende, ODbL](https://www.openstreetmap.org/copyright).
 - Die Seite erhebt keine personenbezogenen Daten; der Filterzustand liegt nur in der
-  URL-Adresszeile (teilbar, aber ohne Personenbezug).
+  URL-Adresszeile (teilbar, aber ohne Personenbezug) und im lokalen Browser. Nach „Karte laden“
+  erhält OpenStreetMap beim Abruf der Kartenbilder die IP-Adresse.
 
 ## Grenzen
 

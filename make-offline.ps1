@@ -10,6 +10,11 @@
 #
 #   powershell -ExecutionPolicy Bypass -File .\make-offline.ps1
 #
+# Nicht enthalten: die Karte (braucht Internet; die Seite zeigt dort einen Hinweis) und
+# die echten Fotos der Ziele. Schon 50 KB je Bild wuerden bei 100 Zielen rund 7 MB
+# ausmachen; die Datei soll per Mail und USB-Stick handlich bleiben. Stattdessen
+# erscheinen die eingebetteten Symbolbilder.
+#
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 
@@ -28,6 +33,11 @@ function Build-Page($sourceName, $targetName) {
   $html = Get-Content (Join-Path $root $sourceName) -Raw -Encoding UTF8
   if ($html.IndexOf("<body>") -lt 0) { throw "Marker <body> nicht gefunden - $sourceName geaendert?" }
   $html = $html.Replace("<body>", "<body>`n$inject")
+  # Startbildschirm- und Vorschauangaben verweisen auf Dateien, die es offline nicht gibt
+  $html = [regex]::Replace($html, '(?s)<!-- nur online.*?<!-- /nur online -->\s*', '')
+  if ($html.Contains("manifest.webmanifest")) { throw "Block 'nur online' in $sourceName nicht gefunden." }
+  $icon = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $root "bilder/symbol.svg")))
+  $html = $html.Replace('href="bilder/symbol.svg"', "href=`"data:image/svg+xml;base64,$icon`"")
   if ($sourceName -eq "index.html") {
     $css = Get-Content (Join-Path $root "planer.css") -Raw -Encoding UTF8
     $images = @{}
@@ -35,7 +45,7 @@ function Build-Page($sourceName, $targetName) {
       $bytes = [IO.File]::ReadAllBytes((Join-Path $root "bilder/$name.webp"))
       $images[$name] = "data:image/webp;base64," + [Convert]::ToBase64String($bytes)
     }
-    $css = $css.Replace("bilder/forest.webp",$images.forest)
+    if ($css.Contains("url(")) { throw "planer.css verweist auf eine Datei - Einbettung ergaenzen." }
     $html = $html.Replace('<link rel="stylesheet" href="planer.css">',"<style>$css</style>")
     $html = $html.Replace("<body>", "<body>`n<script>window.EMBEDDED_IMAGES = " + ($images | ConvertTo-Json -Compress) + ";</script>")
   }
