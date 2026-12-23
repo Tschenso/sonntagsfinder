@@ -7,6 +7,14 @@ abgearbeiteten Reviews bzw. Befunde.
 
 ---
 
+## 23.12.2026 · Katalog 2026-12-23.2
+
+- Vollständiger Pflegelauf: 97 von 100 Zielen an den Betreiberseiten geprüft, 65 davon geändert. Nicht prüfbar waren Schwarzes Moor (Seite sperrt automatische Abrufe), Baumwipfelpfad Steigerwald und der Gedenkraum im Grafeneckart (Stadtseiten nennen keine Zeiten mehr). Überfällig sind noch zwei statt 83 Ziele.
+- Neue Felder für „Heute“ und „Am Wochenende“: `open_days` (1 = Montag bis 7 = Sonntag), `open_days_until`, `closed_dates`, `open_dates` und `weekday_cost_per_person_cents`. Fehlt eine Angabe, gilt die Öffnung als unklar und nie als offen.
+- Winterpausen stehen jetzt einheitlich auf „geschlossen“. Nach dem hinterlegten Ende gilt das Ziel als unklar, bis die Angabe erneuert ist.
+- Am Sonntag, 27.12.2026, haben fünf sonst sonntags offene Ziele zu: Mineralogisches Museum, Martin von Wagner Museum, Museum Shalom Europa, Deutsches Fastnachtmuseum, Steigerwald-Zentrum Handthal. Das Freilandmuseum Bad Windsheim öffnet trotz Winterpause am 27.12. und 06.01.
+- Widersprüche der Betreiber stehen offen im Text: Beim Walderlebniszentrum Gramschatz ist die Sonntagsöffnung unsicher, beim Käppele sind Kirche und Gnadenkapelle seit September für etwa zweieinhalb Jahre geschlossen.
+
 ## 23.12.2026 · Katalog 2026-12-23.1
 
 - Kein vollständiger Pflegelauf. Nur drei Ziele an den Betreiberseiten geprüft, 83 von 100 bleiben fällig. Der Hinweis oben auf der Seite nennt das weiterhin.

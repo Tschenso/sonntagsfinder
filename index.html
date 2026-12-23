@@ -281,10 +281,12 @@ function openingDays(a){
     shut: dates(a.closed_dates), extra: dates(a.open_dates)
   };
 }
+/* Eine Pause mit Enddatum gilt nur bis dahin. Danach ist die Öffnung unklar, bis jemand die Angabe erneuert. */
+const pauseOver = (it, iso) => it.sun === "closed" && it.days?.length === 0 && !!it.until && iso > it.until;
 function openOn(it, iso){
   if (it.shut.includes(iso)) return "closed";
   if (it.extra.includes(iso)) return "open";
-  if (it.sun === "closed" && weekday(iso) === 7) return "closed";
+  if (it.sun === "closed" && weekday(iso) === 7 && !pauseOver(it, iso)) return "closed";
   if (!it.days || (it.until && iso > it.until)) return "unknown";
   return it.days.includes(weekday(iso)) ? "open" : "closed";
 }
@@ -414,6 +416,7 @@ function evaluate(it, f){
     reasons.push(sundayException(it) + (quality === "no" ? "" : " – andere Sonntage siehe Öffnungstage"));
   }
   else if (paused(it)){ quality = "no"; reasons.push("Derzeit Pause – siehe Öffnungstage"); }
+  else if (pauseOver(it, SUNDAY)){ quality = worst(quality,"check"); reasons.push("Pause laut Angabe am " + dmy(it.until) + " beendet – aktuelle Zeiten bestätigen"); }
   else if (it.sun === "closed"){ quality = "no"; reasons.push("Sonntags oder derzeit geschlossen – siehe Angabe zum Sonntag"); }
   else if (it.sun === "seasonal"){ quality = worst(quality,"check"); reasons.push("Saisonale Öffnung – aktuellen Zeitraum bestätigen"); }
   else if (it.sun === "derived"){ quality = worst(quality,"check"); reasons.push("Sonntagsöffnung nur abgeleitet – vorher bei der Quelle bestätigen"); }
@@ -458,7 +461,7 @@ function detailCard(it, ev){
     <div class="tags">
       <span class="tag ${cb.free?"free":""}">${esc(cb.label)}${it.priceNote?" · "+it.priceNote:""}</span>
       <span class="tag">${ENV[it.env] || "Umgebung unklar"}</span>
-      <span class="tag">Sonntag: ${SUN[it.sun] || "nicht belegt"}</span>
+      <span class="tag">Sonntag: ${!paused(it) && pauseOver(it, SUNDAY) ? "neu prüfen" : SUN[it.sun] || "nicht belegt"}</span>
       <span class="tag">${esc(it.dmin)}–${esc(it.dmax)} Min.</span>
       ${stepTag}${bookTag}${overdueTag}
       ${it.tags.map(t => `<span class="tag">${TAGS[t] || esc(t)}</span>`).join("")}
@@ -564,7 +567,7 @@ function favorite(it){
   return '<button class="heart" data-fav="'+esc(it.k)+'" aria-label="'+esc(it.t)+(marked?' entfernen':' merken')+'" aria-pressed="'+marked+'">'+(marked?'♥':'♡')+'</button>';
 }
 function groupCost(it,size){
-  if((paused(it)||it.sun==='closed'&&!it.days?.length)&&openIn(it,pickDates(when)||[SUNDAY])!=='open')return 'Derzeit geschlossen';
+  if((paused(it)||it.sun==='closed'&&!it.days?.length&&!pauseOver(it,SUNDAY))&&openIn(it,pickDates(when)||[SUNDAY])!=='open')return 'Derzeit geschlossen';
   return (costBand(it,size).free?'Eintritt frei':it.cost==='known'&&it.cpp!=null?eur(unitCost(it,size)*size)+' gesamt':'Preis prüfen')+(it.priceNote?' ('+it.priceNote+')':'');
 }
 /* Vorschlag oben: folgt der Jahreszeit und den Filtern. Im Winter zuerst drinnen, sonst zuerst draußen,

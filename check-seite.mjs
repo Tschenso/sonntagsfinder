@@ -241,6 +241,18 @@ test('Einzelne Tage: closed_dates vor open_dates vor open_days, auch in der Sonn
   assert.equal(epiphany.els.count.textContent, 1);
 });
 
+test('Nach dem Ende einer Pause gilt ein Ziel als unklar, nicht weiter als geschlossen', async () => {
+  const a = days('x', [], {sunday_status: 'closed', open_days_until: '2027-03-12', next_review_on: '2027-12-31'});
+  const at = async (today, hash = '', entry = a) => { const p = await open({today, hash, activities: [entry]}); return [p.run('evaluate(DATA[0], readFilters())'), p.els.grid.innerHTML, p.run('detailCard(DATA[0], evaluate(DATA[0], readFilters()))')]; };
+  const [during, before, cardBefore] = await at('2027-03-08');
+  assert.equal(during.state, 'no'); assert.match(before, /Derzeit geschlossen/); assert.match(cardBefore, /Sonntag: geschlossen/);
+  const [after, html, card] = await at('2027-03-15');
+  assert.equal(after.state, 'check'); assert.match(after.reasons.join(), /Pause laut Angabe am 12\.03\.2027 beendet/);
+  assert.doesNotMatch(html, /Derzeit geschlossen/); assert.match(card, /Sonntag: neu prüfen/);
+  assert.equal((await at('2027-03-21', '#wann=heute'))[0].state, 'check', 'auch am Sonntag selbst nur unklar');
+  assert.equal((await at('2027-03-15', '', {...a, open_days_until: null}))[0].state, 'no', 'ohne Enddatum bleibt es geschlossen');
+});
+
 test('Werktagspreis zählt nur, wenn von den gewählten Tagen kein Sonntag offen ist', async () => {
   const a = days('x', [2, 6, 7], {cost_per_person_cents: 100, weekday_cost_per_person_cents: 500, group_min_people: 5, group_per_person_cents: 50});
   const price = async (today, hash, entry = a) => (await open({today, hash, activities: [entry]})).els.grid.innerHTML.match(/class="price">([^<]*)/)[1].replace(/\s/g, ' ').trim();
