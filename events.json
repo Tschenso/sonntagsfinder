@@ -3,20 +3,20 @@
   "note": "Kuratierte, zeitlich begrenzte Hinweise (Sonderöffnungen, Feste, Sonderausstellungen). Jeder Eintrag braucht valid_until (ISO-Datum) – abgelaufene Einträge blendet die Website automatisch aus. Felder: title, locality, date_text, valid_until, url, note. Beispiel siehe README.",
   "events": [
     {
-      "title": "BBK-Werkschau und „Zeichnen zur Zeit“",
-      "locality": "Würzburg, Kulturspeicher",
-      "date_text": "Letzter Sonntag am 20.12.2026, 11–18 Uhr",
-      "valid_until": "2026-12-20",
-      "url": "https://www.bbk-unterfranken.de/ausstellungen_bbk.html",
-      "note": "Die BBK-Galerie ist über den Museumseingang erreichbar. Eintritt in die Galerie frei."
+      "title": "Eintrittsfreier Sonntag mit offener Grossberg-Werkstatt",
+      "locality": "Würzburg, Museum im Kulturspeicher",
+      "date_text": "Sonntag, 3. Januar 2027, 11–18 Uhr",
+      "valid_until": "2027-01-03",
+      "url": "https://www.kulturspeicher.de/veranstaltungen/alle-termine-in-der-uebersicht/550221.Offene-Grossberg-Werkstatt-mit-Kurzfuehrung.html",
+      "note": "Kurzführung um 14 Uhr. Von 14.30 bis 17 Uhr können alle Altersgruppen Maschinen gestalten. Die Werkstatt ist kostenlos, Material liegt bereit. Keine Anmeldung nötig."
     },
     {
-      "title": "Winterausstellung „Boxes“",
-      "locality": "Würzburg, Spitäle",
-      "date_text": "Bis 27.12.2026, sonntags 11–18 Uhr",
-      "valid_until": "2026-12-27",
-      "url": "https://www.vku-kunst.de/",
-      "note": "Am 24. und 25.12. geschlossen. Die Ausstellung ist kostenlos. Für das Abendprogramm gelten eigene Preise."
+      "title": "FOCUS – öffentliche Führung",
+      "locality": "Künzelsau, Museum Würth 2",
+      "date_text": "Sonntag, 3. Januar 2027, 14 Uhr",
+      "valid_until": "2027-01-03",
+      "url": "https://kunstkultur.wuerth.com/kunstkultur/veranstaltungen/FOCUS.-Neue-Blicke-auf-die-Sammlung-W%C3%BCrth-71.php",
+      "note": "Der Museumsbesuch ist kostenlos. Die Führung kostet 6 € pro Person. Verfügbarkeit beim Museum prüfen."
     }
   ]
 }
