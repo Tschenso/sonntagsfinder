@@ -7,6 +7,14 @@ abgearbeiteten Reviews bzw. Befunde.
 
 ---
 
+## 01.01.2027 · Katalog 2027-01-01.1
+
+- Zwei Ziele waren fällig. Beim Baumwipfelpfad Steigerwald sind der Weg teilweise gesperrt und der Eingang verlegt. Winterzeiten, Ferienöffnung und die Schließung vom 11. bis 31. Januar sind hinterlegt. Den reduzierten Baustellentarif und den stufenfreien Zugang am Ersatzeingang bestätigt der Betreiber nicht konkret. Beide Angaben bleiben offen. Für den Gedenkraum im Grafeneckart nennt die Stadt weiterhin keine belastbaren Besuchszeiten. Sein Prüfdatum bleibt unverändert.
+- Neu sind Museum Würth 2 und Museum für Kommunikation Nürnberg. Das Nürnberger Angebot hat ein eigenes Programm, nutzt aber dieselbe Adresse und dieselbe Eintrittskarte wie das DB Museum. Die Position am Carmen Würth Forum ist angenähert. Das Gunnar-Wester-Haus in Schweinfurt ist laut städtischer Tourismusinformation dauerhaft geschlossen und wurde verworfen.
+- Der Botanische Garten bestätigt die Öffnung im Januar. Die Wintersperre im Schwarzen Moor bleibt bestehen. Zwei abgelaufene Dezembertermine durch die kostenlose Werkstatt im Kulturspeicher und die kostenpflichtige Führung im Museum Würth 2 am 3. Januar ersetzt.
+- Linkprüfung vor der Pflege auf main mit 230 von 233 erreichbaren Adressen. Planetenweg und Main-Insel-Bad öffneten im Browser. Der Lehrpfad Schwarzes Moor antwortete mit HTTP 403. Die Meldung zur Winterruhe bleibt separat auffindbar. Alle 13 Adressen der neuen oder geänderten Einträge waren erreichbar.
+- Beide Offline-Ausgaben abgeglichen. Die Katalogprüfung meldet 102 Ziele, 15 Vorlagen und eine fällige Prüfung. 24 Seitentests bestanden. Geänderte Treffer und Termine online im lokalen Test sowie offline mit 390 und 1280 Pixeln geprüft.
+
 ## 23.12.2026 · Katalog 2026-12-23.2
 
 - Vollständiger Pflegelauf: 97 von 100 Zielen an den Betreiberseiten geprüft, 65 davon geändert. Nicht prüfbar waren Schwarzes Moor (Seite sperrt automatische Abrufe), Baumwipfelpfad Steigerwald und der Gedenkraum im Grafeneckart (Stadtseiten nennen keine Zeiten mehr). Überfällig sind noch zwei statt 83 Ziele.

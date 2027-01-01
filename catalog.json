@@ -1,6 +1,6 @@
 {
     "schema_version":  2,
-    "catalog_version":  "2026-12-23.2",
+    "catalog_version":  "2027-01-01.1",
     "note":  "Öffentlicher Katalog des Sonntagsfinders Würzburg. Basis: redaktioneller Basiskatalog v1 (2026-07-15.1, 30 Einträge) plus 9 neue Einträge vom 2026-07-17 (6 regionale, 3 Fernziele mit booking_url). Änderungen bitte per Pull-Request, siehe README.",
     "activities":  [
                        {
@@ -3518,48 +3518,96 @@
                        {
                            "seed_key":  "baumwipfelpfad-steigerwald",
                            "title":  "Baumwipfelpfad Steigerwald",
-                           "summary":  "1,1 km Holzsteg durch die Baumkronen mit Aussichtsturm – rollstuhlgerecht ausgebaut.",
+                           "summary":  "Einzelne Abschnitte des Baumwipfelpfads sind wegen Bauarbeiten gesperrt. Der Aussichtsturm bleibt zugänglich. Der Eingang ist zum bisherigen Ausgang verlegt.",
                            "activity_type":  "Wald und Aussichtspfad",
                            "locality":  "Ebrach, Steigerwald",
-                           "distance_from_wuerzburg_km":  50.0,
+                           "distance_from_wuerzburg_km":  50,
                            "tags":  [
                                         "wald-natur",
                                         "aussicht"
                                     ],
                            "cost_status":  "unknown",
                            "cost_per_person_cents":  null,
-                           "additional_costs":  "Preise derzeit baustellenbedingt reduziert; Tickets bargeldlos am Automat oder im Online-Shop.",
+                           "additional_costs":  "Während der Bauarbeiten gilt ein reduzierter Preis. Den aktuellen Betrag vorab erfragen. Regulär 11,50 € für Erwachsene, ab 15 Erwachsenen 10 € pro Person. Kinder von 6 bis 15 Jahren 7,50 €, ab 15 Kindern 6,50 € pro Person. Parken kostenlos.",
                            "cost_valid_until":  null,
-                           "sunday_status":  "confirmed",
-                           "sunday_text":  "Im Sommer täglich 9–18 Uhr, letzter Einlass 17 Uhr; Winterzeiten vorab prüfen.",
+                           "sunday_status":  "seasonal",
+                           "sunday_text":  "Winterbetrieb am Wochenende 10–16 Uhr, letzter Einlass um 15 Uhr. In den bayerischen Ferien täglich mit Ausnahmen. Am 1. Januar und vom 11. bis 31. Januar 2027 geschlossen.",
                            "environment":  "outdoor",
                            "duration_min":  90,
                            "duration_max":  180,
                            "booking_required":  false,
-                           "step_free":  true,
-                           "accessibility_text":  "Steg laut Betreiber (Bayerische Staatsforsten) rollstuhlgerecht ausgebaut.",
-                           "preparation_text":  "Aktuelle Baumaßnahmen-Hinweise und Preise online prüfen; Anfahrt praktisch nur mit dem Auto.",
-                           "plan_b":  "Steigerwald-Zentrum Handthal.",
+                           "step_free":  null,
+                           "accessibility_text":  "Der reguläre Weg hat maximal 6 % Steigung. Den stufenfreien Zugang über den verlegten Eingang und den aktuellen Weg vorab klären. Rollstuhlverleih vorher anfragen.",
+                           "preparation_text":  "Tickets nur bargeldlos am Automaten oder online. Gruppen vorher beim Betreiber melden. Ab Parkplatz an der B22 etwa fünf Minuten Fußweg. Sonntags den Saisonfahrplan der Freizeitlinie 990 und die Rückfahrt prüfen.",
+                           "plan_b":  "Bei Glätte auf einen Museumsbesuch in Würzburg ausweichen.",
                            "pre_departure_checks":  [
-                                                        "Preise und Baustellenlage prüfen",
-                                                        "Wetter prüfen",
-                                                        "Rückfahrt planen"
+                                                        "Teilöffnung und Zugang prüfen",
+                                                        "Aktuellen Tarif und Gruppenbesuch klären",
+                                                        "Bei Sturm oder Eis vor Abfahrt nachsehen"
                                                     ],
-                           "source_checked_on":  "2026-07-19",
-                           "next_review_on":  "2026-10-17",
-                           "booking_url":  null,
+                           "source_checked_on":  "2027-01-01",
+                           "next_review_on":  "2027-01-08",
+                           "booking_url":  "https://www.baumwipfelpfadsteigerwald.de/service/online-ticketshop/",
                            "sources":  [
                                            {
                                                "url":  "https://www.baumwipfelpfadsteigerwald.de/",
-                                               "publisher":  "Bayerische Staatsforsten",
+                                               "publisher":  "Bayerische Staatsforsten · Bauarbeiten",
                                                "status":  "official",
-                                               "checked_on":  "2026-07-19"
+                                               "checked_on":  "2027-01-01"
+                                           },
+                                           {
+                                               "url":  "https://www.baumwipfelpfadsteigerwald.de/service/oeffnungszeiten-eintrittspreise/",
+                                               "publisher":  "Bayerische Staatsforsten · Öffnung und Tarife",
+                                               "status":  "official",
+                                               "checked_on":  "2027-01-01"
+                                           },
+                                           {
+                                               "url":  "https://www.baumwipfelpfadsteigerwald.de/service/faq/",
+                                               "publisher":  "Bayerische Staatsforsten · Zugang und Parken",
+                                               "status":  "official",
+                                               "checked_on":  "2027-01-01"
+                                           },
+                                           {
+                                               "url":  "https://www.baumwipfelpfadsteigerwald.de/service/kontakt-anfahrt/",
+                                               "publisher":  "Bayerische Staatsforsten · Anreise",
+                                               "status":  "official",
+                                               "checked_on":  "2027-01-01"
+                                           },
+                                           {
+                                               "url":  "https://www.km.bayern.de/termine/ferien-und-feiertage",
+                                               "publisher":  "Bayerisches Kultusministerium · Ferientermine",
+                                               "status":  "official",
+                                               "checked_on":  "2027-01-01"
                                            }
                                        ],
-                           "open_days":  null,
-                           "open_days_until":  null,
+                           "open_days":  [
+                                             6,
+                                             7
+                                         ],
+                           "open_days_until":  "2027-01-31",
                            "closed_dates":  [
-
+                                                "2027-01-01",
+                                                "2027-01-11",
+                                                "2027-01-12",
+                                                "2027-01-13",
+                                                "2027-01-14",
+                                                "2027-01-15",
+                                                "2027-01-16",
+                                                "2027-01-17",
+                                                "2027-01-18",
+                                                "2027-01-19",
+                                                "2027-01-20",
+                                                "2027-01-21",
+                                                "2027-01-22",
+                                                "2027-01-23",
+                                                "2027-01-24",
+                                                "2027-01-25",
+                                                "2027-01-26",
+                                                "2027-01-27",
+                                                "2027-01-28",
+                                                "2027-01-29",
+                                                "2027-01-30",
+                                                "2027-01-31"
                                             ],
                            "lat":  49.84884,
                            "lon":  10.46672,
@@ -3571,7 +3619,14 @@
                                          "license_url":  "https://creativecommons.org/licenses/by-sa/4.0/",
                                          "source_url":  "https://commons.wikimedia.org/wiki/File:Baumwipfelpfad_Steigerwald_20170329_115726.jpg",
                                          "alt":  "Holzsteg und Aussichtsturm des Baumwipfelpfads Steigerwald zwischen kahlen Bäumen"
-                                     }
+                                     },
+                           "open_dates":  [
+                                              "2027-01-04",
+                                              "2027-01-05",
+                                              "2027-01-06",
+                                              "2027-01-07",
+                                              "2027-01-08"
+                                          ]
                        },
                        {
                            "seed_key":  "franken-therme-bad-windsheim",
@@ -7404,6 +7459,144 @@
                                          "source_url":  "https://commons.wikimedia.org/wiki/File:Wild-Park_Klaushof_Eingangsbereich.jpg",
                                          "alt":  "Eingangsbereich des Wildparks Klaushof bei Bad Kissingen"
                                      }
+                       },
+                       {
+                           "seed_key":  "museum-wuerth-2",
+                           "title":  "Museum Würth 2",
+                           "summary":  "Kostenlose Kunstausstellung im Carmen Würth Forum. Mit Kindern Farben, Formen und Lieblingsbilder suchen. Für die Anfahrt das Museum Würth 2 wählen.",
+                           "activity_type":  "Kunstmuseum und Skulpturen",
+                           "locality":  "Künzelsau-Gaisbach, Am Carmen-Würth-Platz 1",
+                           "distance_from_wuerzburg_km":  76,
+                           "tags":  [
+                                        "museum-kultur",
+                                        "regenfest"
+                                    ],
+                           "cost_status":  "free",
+                           "cost_per_person_cents":  0,
+                           "cost_valid_until":  null,
+                           "sunday_status":  "confirmed",
+                           "environment":  "indoor",
+                           "booking_required":  false,
+                           "step_free":  true,
+                           "source_checked_on":  "2027-01-01",
+                           "next_review_on":  "2027-03-26",
+                           "booking_url":  null,
+                           "open_days_until":  "2027-03-31",
+                           "additional_costs":  "Eintritt frei. Eine gebuchte Gruppenführung von 60 Minuten kostet bis 25 Personen 150 €, jede weitere Person bis maximal 30 kostet 6 €. Leihgerät für den Kinderaudioguide 3 €.",
+                           "sunday_text":  "Sonntags 10–18 Uhr. Am 1. Januar verkürzt von 12 bis 17 Uhr. Sonderöffnungszeiten vor der Anreise prüfen.",
+                           "duration_min":  60,
+                           "duration_max":  120,
+                           "accessibility_text":  "Barrierefreier Zugang laut Museum. Bei Bedarf Hilfsmittel und den Weg von der Haltestelle klären.",
+                           "preparation_text":  "Von der Haltestelle Gaisbach Kur/Museum rund 15 Minuten zu Fuß. Sonntagsverbindung prüfen. Mit dem Auto der Beschilderung zum Carmen Würth Forum folgen, Parkplatz P15.",
+                           "plan_b":  "Bei Anreiseproblemen auf das Museum im Kulturspeicher in Würzburg ausweichen.",
+                           "pre_departure_checks":  [
+                                                        "Aktuelle Ausstellung prüfen",
+                                                        "Führung bei Bedarf im Voraus buchen",
+                                                        "Hin- und Rückfahrt planen"
+                                                    ],
+                           "sources":  [
+                                           {
+                                               "url":  "https://kunstkultur.wuerth.com/kunstkultur/orte/museum-wuerth-2/Informationen-Service.php",
+                                               "publisher":  "Museum Würth 2 · Besuch und Anreise",
+                                               "status":  "official",
+                                               "checked_on":  "2027-01-01"
+                                           },
+                                           {
+                                               "url":  "https://kunstkultur.wuerth.com/kunstkultur/orte/museum-wuerth-2/Vermittlung.php",
+                                               "publisher":  "Museum Würth 2 · Führungen und Audioguide",
+                                               "status":  "official",
+                                               "checked_on":  "2027-01-01"
+                                           }
+                                       ],
+                           "open_days":  [
+                                             1,
+                                             2,
+                                             3,
+                                             4,
+                                             5,
+                                             6,
+                                             7
+                                         ],
+                           "closed_dates":  [],
+                           "lat":  49.258,
+                           "lon":  9.67,
+                           "coords_exact":  false
+                       },
+                       {
+                           "seed_key":  "museum-kommunikation-nuernberg",
+                           "title":  "Museum für Kommunikation Nürnberg",
+                           "summary":  "Mitmachmuseum über Sprache, Post und Medien. Im selben Haus wie das DB Museum. Beide Ausstellungen sind mit einer Eintrittskarte zugänglich.",
+                           "activity_type":  "Mitmachmuseum und Technik",
+                           "locality":  "Nürnberg, Lessingstraße 6",
+                           "distance_from_wuerzburg_km":  110,
+                           "tags":  [
+                                        "museum-kultur",
+                                        "wissenschaft",
+                                        "regenfest",
+                                        "ohne-auto"
+                                    ],
+                           "cost_status":  "known",
+                           "cost_per_person_cents":  1000,
+                           "cost_valid_until":  "2027-03-26",
+                           "sunday_status":  "confirmed",
+                           "environment":  "indoor",
+                           "booking_required":  false,
+                           "step_free":  true,
+                           "source_checked_on":  "2027-01-01",
+                           "next_review_on":  "2027-03-26",
+                           "booking_url":  null,
+                           "open_days_until":  "2027-03-31",
+                           "group_min_people":  10,
+                           "group_per_person_cents":  800,
+                           "additional_costs":  "Erwachsene 10 €, ermäßigt und ab 10 Personen 8 €. Unter 6 Jahren frei, von 6 bis 17 Jahren 6 €. Familienkarte für zwei Erwachsene und bis zu vier Kinder 20 €. Schülergruppen 4 € je Schulkind, Begleitperson frei. Kindergartengruppen frei.",
+                           "sunday_text":  "Samstags, sonntags und an Feiertagen 10–18 Uhr. Mittwoch bis Freitag 9–17 Uhr. Montags und dienstags regulär geschlossen. Am 1. Januar und Karfreitag geschlossen.",
+                           "duration_min":  90,
+                           "duration_max":  180,
+                           "accessibility_text":  "Stufenloser Zugang über den Lessinghof. Aufzüge zu den Ausstellungen. Einzelne Nebenräume sind nur über Stufen zugänglich.",
+                           "preparation_text":  "Etwa sieben Minuten zu Fuß vom Nürnberger Hauptbahnhof. Gruppen vorher anmelden. Beim Besuch beider Museen den Eintritt nur einmal einplanen.",
+                           "plan_b":  "Mit der gleichen Karte die Bahnausstellung im DB Museum besuchen.",
+                           "pre_departure_checks":  [
+                                                        "Gruppenanmeldung klären",
+                                                        "Aufzug und Zugang bestätigen",
+                                                        "Rückfahrt prüfen"
+                                                    ],
+                           "sources":  [
+                                           {
+                                               "url":  "https://www.mfk-nuernberg.de/besuch/",
+                                               "publisher":  "Museum für Kommunikation · Zeiten, Preise und Anreise",
+                                               "status":  "official",
+                                               "checked_on":  "2027-01-01"
+                                           },
+                                           {
+                                               "url":  "https://www.mfk-nuernberg.de/barrierefreiheit/",
+                                               "publisher":  "Museum für Kommunikation · Zugang",
+                                               "status":  "official",
+                                               "checked_on":  "2027-01-01"
+                                           },
+                                           {
+                                               "url":  "https://www.mfk-nuernberg.de/",
+                                               "publisher":  "Museum für Kommunikation · Ausstellung",
+                                               "status":  "official",
+                                               "checked_on":  "2027-01-01"
+                                           }
+                                       ],
+                           "open_days":  [
+                                             3,
+                                             4,
+                                             5,
+                                             6,
+                                             7
+                                         ],
+                           "open_dates":  [
+                                              "2027-03-29"
+                                          ],
+                           "closed_dates":  [
+                                                "2027-01-01",
+                                                "2027-03-26"
+                                            ],
+                           "lat":  49.4455,
+                           "lon":  11.07436,
+                           "coords_exact":  true
                        },
                        {
                            "seed_key":  "kochwerkstatt",
